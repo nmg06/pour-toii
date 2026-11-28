@@ -1,0 +1,3088 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Pour toi, du 28 octobre au 28 novembre</title>
+
+  <!-- Polices Google Fonts non bloquantes avec fallbacks système propres -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: [
+                'Quicksand',
+                'system-ui',
+                '-apple-system',
+                'BlinkMacSystemFont',
+                '"Segoe UI"',
+                '"Apple Color Emoji"',
+                '"Segoe UI Emoji"',
+                '"Noto Color Emoji"',
+                'sans-serif'
+              ],
+              hand: [
+                'Caveat',
+                'Georgia',
+                '"Apple Color Emoji"',
+                '"Segoe UI Emoji"',
+                '"Noto Color Emoji"',
+                'cursive'
+              ]
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <style>
+    /* ============================================================
+       BASE MOBILE FIRST POUR NAVIGATEUR INTÉGRÉ SNAPCHAT (iOS / ANDROID)
+       CONTRASTE ÉLEVÉ PARTOUT ET ZÉRO TEXTE PÂLE OU TRANSPARENT
+       ============================================================ */
+    :root {
+      --ink-strong: #1a2433;
+      --ink-body: #1e293b;
+      --sky-top: #cfeaff;
+      --sky-mid: #ebf6ff;
+      --cream-soft: #fdf7ef;
+      --cream-warm: #faefe3;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      min-height: 100%;
+      min-height: 100dvh;
+      width: 100%;
+      max-width: 100vw;
+      margin: 0;
+      padding: 0;
+      font-family: 'Quicksand', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+      background: linear-gradient(155deg, var(--sky-top) 0%, var(--sky-mid) 42%, var(--cream-soft) 78%, var(--cream-warm) 100%);
+      background-attachment: fixed;
+      color: var(--ink-strong);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+    }
+
+    button {
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ============================================================
+       NUAGES ET LUEURS PASTEL ANIMÉS EN ARRIÈRE PLAN
+       ============================================================ */
+    .sky-aura {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .aura-cloud {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(56px);
+      opacity: 0.62;
+      will-change: transform;
+    }
+
+    .aura-cloud-1 {
+      width: 78vw;
+      height: 78vw;
+      max-width: 460px;
+      max-height: 460px;
+      top: -14%;
+      left: -16%;
+      background: radial-gradient(circle, rgba(125, 211, 252, 0.72) 0%, rgba(186, 230, 253, 0.24) 65%, transparent 100%);
+      animation: driftCloudOne 19s ease-in-out infinite alternate;
+    }
+
+    .aura-cloud-2 {
+      width: 72vw;
+      height: 72vw;
+      max-width: 430px;
+      max-height: 430px;
+      bottom: -14%;
+      right: -14%;
+      background: radial-gradient(circle, rgba(254, 226, 200, 0.74) 0%, rgba(253, 230, 138, 0.24) 65%, transparent 100%);
+      animation: driftCloudTwo 22s ease-in-out infinite alternate;
+    }
+
+    .aura-cloud-3 {
+      width: 60vw;
+      height: 60vw;
+      max-width: 380px;
+      max-height: 380px;
+      top: 38%;
+      left: 50%;
+      background: radial-gradient(circle, rgba(221, 214, 254, 0.5) 0%, rgba(252, 231, 243, 0.24) 65%, transparent 100%);
+      animation: driftCloudThree 24s ease-in-out infinite alternate;
+    }
+
+    @keyframes driftCloudOne {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(9%, 6%) scale(1.08); }
+    }
+
+    @keyframes driftCloudTwo {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-8%, -7%) scale(1.09); }
+    }
+
+    @keyframes driftCloudThree {
+      0% { transform: translate(-22%, -8%) scale(0.95); }
+      100% { transform: translate(-36%, 9%) scale(1.06); }
+    }
+
+    /* ============================================================
+       TRANSITIONS FLUIDES ENTRE LES ÉCRANS
+       ============================================================ */
+    .stage {
+      transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stage-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px) scale(0.98);
+      position: fixed;
+      inset: 0;
+      visibility: hidden;
+      height: 0;
+      overflow: hidden;
+    }
+
+    .stage-active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+      position: relative;
+      visibility: visible;
+    }
+
+    /* ============================================================
+       GRANDS CLAVIERS NUMÉRIQUES CONFORTABLES POUR LE POUCE
+       ============================================================ */
+    .big-key {
+      min-height: 62px;
+      font-size: 1.5rem;
+      line-height: 1;
+      font-weight: 700;
+      color: #1a2433;
+      background-color: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 2px 6px rgba(30, 41, 59, 0.07);
+      transition: transform 0.1s ease, background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .big-key:active {
+      transform: scale(0.93);
+      background-color: #e0f2fe;
+      border-color: #38bdf8;
+    }
+
+    .big-key-bday {
+      min-height: 58px;
+      font-size: 1.5rem;
+      line-height: 1;
+      font-weight: 700;
+      color: #1a2433;
+      background-color: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 2px 6px rgba(30, 41, 59, 0.07);
+      transition: transform 0.1s ease, background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .big-key-bday:active {
+      transform: scale(0.93);
+      background-color: #e0f2fe;
+      border-color: #38bdf8;
+    }
+
+    /* ============================================================
+       ANIMATIONS SECOUSSE, PASTILLES CODE SECRET & VERROUILLAGE
+       ============================================================ */
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-7px); }
+      36% { transform: translateX(6px); }
+      54% { transform: translateX(-5px); }
+      72% { transform: translateX(4px); }
+      88% { transform: translateX(-2px); }
+    }
+
+    .animate-shake {
+      animation: gentleShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes unlockPop {
+      0% { transform: scale(0.92); }
+      45% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    .animate-unlock-pop {
+      animation: unlockPop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .pin-dot {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pin-dot.filled {
+      transform: scale(1.24);
+      background-color: #0284c7;
+      border-color: #0369a1;
+      box-shadow: 0 0 10px rgba(2, 132, 199, 0.42);
+    }
+
+    .pin-dot.error {
+      background-color: #e11d48;
+      border-color: #be123c;
+      box-shadow: 0 0 8px rgba(225, 29, 72, 0.45);
+    }
+
+    .pin-dot.success {
+      background-color: #0284c7;
+      border-color: #0369a1;
+      transform: scale(1.3);
+      box-shadow: 0 0 16px rgba(2, 132, 199, 0.65);
+    }
+
+    /* ============================================================
+       ENVELOPPE PAPIER 3D ET SCEAU DE CIRE DORÉ
+       ============================================================ */
+    .envelope-scene {
+      perspective: 1200px;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(86vw, 336px);
+      aspect-ratio: 336 / 226;
+      cursor: pointer;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+    }
+
+    .envelope-wrapper:hover:not(.is-open) {
+      transform: translateY(-4px);
+    }
+
+    .envelope-wrapper:active:not(.is-open) {
+      transform: scale(0.98);
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      background:
+        radial-gradient(rgba(148, 163, 184, 0.09) 1px, transparent 0) 0 0 / 7px 7px,
+        linear-gradient(160deg, #faf6ef 0%, #ebf5fe 55%, #e2effb 100%);
+      box-shadow:
+        0 24px 48px -14px rgba(51, 86, 122, 0.26),
+        0 8px 20px -6px rgba(51, 86, 122, 0.14);
+      border: 1.5px solid #ffffff;
+      overflow: hidden;
+    }
+
+    .envelope-liner {
+      position: absolute;
+      inset: 7px;
+      border-radius: 12px;
+      background-image: radial-gradient(rgba(96, 165, 250, 0.25) 1.3px, transparent 1.3px);
+      background-size: 13px 13px;
+      background-color: #f6faff;
+    }
+
+    .envelope-note-peek {
+      position: absolute;
+      left: 11%;
+      right: 11%;
+      bottom: 12%;
+      height: 78%;
+      background-color: #dceeff;
+      border-radius: 12px;
+      border: 1.5px solid #a8d4fb;
+      box-shadow: 0 6px 18px rgba(51, 86, 122, 0.16);
+      z-index: 2;
+      transform: translateY(10%) scale(0.96);
+      opacity: 1;
+      transition: transform 0.76s cubic-bezier(0.22, 1, 0.36, 1) 0.4s, box-shadow 0.6s ease 0.4s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 14px 18px;
+    }
+
+    .envelope-wrapper.is-open .envelope-note-peek {
+      transform: translateY(-70%) scale(1.03) rotate(-1.5deg);
+      box-shadow: 0 20px 36px -10px rgba(51, 86, 122, 0.26);
+    }
+
+    .envelope-front-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .envelope-paper-grain {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      border-radius: 18px;
+      background-image: radial-gradient(rgba(100, 116, 139, 0.06) 1px, transparent 0);
+      background-size: 6px 6px;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60%;
+      z-index: 4;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 0.66s cubic-bezier(0.4, 0, 0.2, 1) 0.14s, z-index 0s linear 0.42s;
+      pointer-events: none;
+    }
+
+    .envelope-wrapper.is-open .envelope-flap {
+      transform: rotateX(176deg);
+      z-index: 1;
+    }
+
+    @keyframes sealShimmer {
+      0%, 100% { filter: drop-shadow(0 6px 12px rgba(176, 132, 62, 0.38)) brightness(1); }
+      50% { filter: drop-shadow(0 8px 18px rgba(217, 166, 75, 0.58)) brightness(1.08); }
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      width: 74px;
+      height: 74px;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.28s ease;
+      animation: sealShimmer 3s ease-in-out infinite;
+    }
+
+    .envelope-wrapper:hover:not(.is-open) .wax-seal {
+      transform: translate(-50%, -50%) scale(1.07);
+    }
+
+    .envelope-wrapper.is-open .wax-seal {
+      transform: translate(-50%, -50%) scale(1.28);
+      opacity: 0;
+      pointer-events: none;
+      animation: none;
+    }
+
+    @keyframes softFloatPrompt {
+      0%, 100% { opacity: 0.9; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-3px); }
+    }
+
+    .pulse-prompt {
+      animation: softFloatPrompt 2.4s ease-in-out infinite;
+    }
+
+    /* ============================================================
+       CARTES POST-IT OPAQUES, MASKING TAPE & FINITION DORÉE #30
+       ============================================================ */
+    .postit-card {
+      position: relative;
+      opacity: 1;
+      box-shadow:
+        0 18px 36px -12px rgba(30, 41, 59, 0.18),
+        0 6px 14px -4px rgba(30, 41, 59, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, background-color 0.32s ease, border-color 0.32s ease;
+      touch-action: pan-y;
+    }
+
+    .postit-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background-image: radial-gradient(rgba(30, 41, 59, 0.04) 1px, transparent 0);
+      background-size: 8px 8px;
+      pointer-events: none;
+    }
+
+    .postit-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, transparent 50%, rgba(30, 41, 59, 0.09) 50%);
+      border-bottom-right-radius: 18px;
+      pointer-events: none;
+    }
+
+    .washi-tape {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.6deg);
+      width: 98px;
+      height: 26px;
+      border-radius: 4px;
+      box-shadow: 0 2px 6px rgba(30, 41, 59, 0.12);
+      pointer-events: none;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.42),
+        rgba(255, 255, 255, 0.42) 6px,
+        transparent 6px,
+        transparent 12px
+      );
+    }
+
+    .washi-tape-mini {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.8deg);
+      width: 56px;
+      height: 15px;
+      border-radius: 3px;
+      box-shadow: 0 1px 4px rgba(30, 41, 59, 0.12);
+      pointer-events: none;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.42),
+        rgba(255, 255, 255, 0.42) 5px,
+        transparent 5px,
+        transparent 10px
+      );
+    }
+
+    @keyframes goldenShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .note-30-wrap {
+      padding: 3.5px;
+      border-radius: 21px;
+      background: linear-gradient(125deg, #f59e0b, #60a5fa, #fbbf24, #38bdf8, #fde047);
+      background-size: 280% 280%;
+      animation: goldenShimmer 4.2s ease infinite;
+      box-shadow:
+        0 20px 44px -10px rgba(245, 158, 11, 0.42),
+        0 8px 24px -6px rgba(56, 189, 248, 0.28);
+    }
+
+    .note-30-wrap .postit-card {
+      box-shadow: none;
+    }
+
+    @keyframes giftPulseGlow {
+      0%, 100% {
+        box-shadow: 0 10px 26px -6px rgba(217, 119, 6, 0.48), 0 0 0 0 rgba(251, 191, 36, 0.45);
+      }
+      50% {
+        box-shadow: 0 14px 32px -4px rgba(217, 119, 6, 0.65), 0 0 0 8px rgba(251, 191, 36, 0);
+      }
+    }
+
+    .gift-cta-btn {
+      background: linear-gradient(135deg, #d97706 0%, #f59e0b 48%, #0284c7 100%);
+      background-size: 220% 220%;
+      animation: goldenShimmer 4.6s ease infinite, giftPulseGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.42); }
+      70% { transform: scale(0.9); }
+      100% { transform: scale(1); }
+    }
+
+    .animate-heart-pop {
+      animation: heartPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(28px) rotate(1.5deg) scale(0.97); }
+      to { opacity: 1; transform: translateX(0) rotate(var(--card-rot, 0deg)) scale(1); }
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-28px) rotate(-1.5deg) scale(0.97); }
+      to { opacity: 1; transform: translateX(0) rotate(var(--card-rot, 0deg)) scale(1); }
+    }
+
+    @keyframes fadeInSoft {
+      from { opacity: 0; transform: translateY(10px) rotate(var(--card-rot, 0deg)) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) rotate(var(--card-rot, 0deg)) scale(1); }
+    }
+
+    .anim-next { animation: slideInRight 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-prev { animation: slideInLeft 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-fade { animation: fadeInSoft 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* ============================================================
+       DÉFI CADEAU ANTI TRICHE (25 SECONDES, 3 ESSAIS)
+       ============================================================ */
+    @keyframes urgentPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .timer-urgent {
+      color: #dc2626 !important;
+      animation: urgentPulse 0.55s ease-in-out infinite;
+    }
+
+    .timer-bar-urgent {
+      animation: urgentPulse 0.65s ease-in-out infinite;
+    }
+
+    .bday-slot {
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .bday-slot.slot-active {
+      border-color: #0284c7;
+      background-color: #e0f2fe;
+      color: #0369a1;
+      transform: translateY(-1px);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.22);
+    }
+
+    .bday-slot.slot-filled {
+      border-color: #0284c7;
+      background-color: #ffffff;
+      color: #1a2433;
+    }
+
+    .bday-slot.slot-error {
+      border-color: #e11d48;
+      background-color: #ffe4e6;
+      color: #be123c;
+    }
+
+    .gift-ticket {
+      position: relative;
+      background: linear-gradient(145deg, #fffdf7 0%, #eaf5ff 52%, #fef3c7 100%);
+      border: 2.5px dashed #d97706;
+      box-shadow:
+        0 18px 40px -10px rgba(217, 119, 6, 0.24),
+        0 8px 20px -6px rgba(2, 132, 199, 0.2);
+    }
+
+    /* ============================================================
+       MODALES OPAQUES HAUTE LISIBILITÉ (MUR, POP UP, ATELIER)
+       ============================================================ */
+    .modal-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(18px);
+      visibility: hidden;
+    }
+
+    .modal-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+      visibility: visible;
+    }
+
+    .popup-backdrop-hidden {
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .popup-backdrop-visible {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    .popup-card-scale {
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.24s ease;
+    }
+
+    .popup-backdrop-hidden .popup-card-scale {
+      transform: scale(0.92) translateY(14px);
+      opacity: 0;
+    }
+
+    .popup-backdrop-visible .popup-card-scale {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="min-h-[100dvh] flex flex-col font-sans selection:bg-sky-200 selection:text-[#1a2433]">
+
+  <!-- Nuages et lueurs pastel animés en arrière plan -->
+  <div class="sky-aura" aria-hidden="true">
+    <div class="aura-cloud aura-cloud-1"></div>
+    <div class="aura-cloud aura-cloud-2"></div>
+    <div class="aura-cloud aura-cloud-3"></div>
+  </div>
+
+  <!-- Canvas d'ambiance : particules douces, cœurs, étincelles et confettis -->
+  <canvas id="ambient-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Toast haute lisibilité (fond foncé #1e293b, texte blanc pur) -->
+  <div id="app-toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] w-[92vw] max-w-sm px-4 py-3 rounded-2xl bg-[#1e293b] text-white border border-slate-600/80 text-xs sm:text-sm font-bold text-center leading-snug shadow-2xl opacity-0 pointer-events-none transition-opacity duration-250"></div>
+
+  <!-- Conteneur principal centré -->
+  <main class="relative z-10 flex-1 flex flex-col items-center justify-center w-full px-3.5 py-3 sm:px-5 sm:py-5">
+
+    <!-- ======================================================
+         ÉCRAN 1 : CODE SECRET (2810) AVEC GRAND CLAVIER
+         ====================================================== -->
+    <section id="stage-lock" class="stage stage-active w-full max-w-sm mx-auto">
+      <div id="lock-card" class="bg-white border-2 border-white rounded-3xl shadow-[0_22px_50px_-14px_rgba(30,41,59,0.2)] px-5 py-6 sm:px-6 sm:py-7 text-center">
+
+        <!-- Badge cœur bleu ciel et doré -->
+        <div class="mx-auto mb-3 w-14 h-14 rounded-2xl bg-[#eaf5ff] border border-[#bae0fd] shadow-sm flex items-center justify-center">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="heartSkyGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#2563eb" />
+                <stop offset="60%" stop-color="#0284c7" />
+                <stop offset="100%" stop-color="#f59e0b" />
+              </linearGradient>
+            </defs>
+            <path d="M12 20.6C12 20.6 4 15.2 4 9.2C4 6.5 6.1 4.4 8.7 4.4C10.3 4.4 11.4 5.2 12 6.2C12.6 5.2 13.7 4.4 15.3 4.4C17.9 4.4 20 6.5 20 9.2C20 15.2 12 20.6 12 20.6Z" fill="url(#heartSkyGold)" />
+          </svg>
+        </div>
+
+        <!-- Titre et indice haute lisibilité -->
+        <h1 class="font-hand text-4xl sm:text-[2.6rem] font-bold text-[#1a2433] leading-none">
+          Pour toi 🫣
+        </h1>
+
+        <div class="mt-3 bg-[#eef7ff] border border-[#b9ddfc] rounded-2xl px-4 py-2.5 inline-block">
+          <p class="text-xs sm:text-[0.88rem] font-bold text-[#1a2433] leading-relaxed">
+            Le jour où l'espionne a retrouvé mon Snap 😏
+          </p>
+          <p class="mt-0.5 text-xs font-bold text-[#0369a1] tracking-wide">
+            format JJMM
+          </p>
+        </div>
+
+        <!-- 4 pastilles circulaires -->
+        <div id="pin-dots" class="flex items-center justify-center gap-4 mt-5 mb-2" aria-label="Code secret à 4 chiffres">
+          <span class="pin-dot w-4 h-4 rounded-full border-2 border-[#0284c7] bg-white"></span>
+          <span class="pin-dot w-4 h-4 rounded-full border-2 border-[#0284c7] bg-white"></span>
+          <span class="pin-dot w-4 h-4 rounded-full border-2 border-[#0284c7] bg-white"></span>
+          <span class="pin-dot w-4 h-4 rounded-full border-2 border-[#0284c7] bg-white"></span>
+        </div>
+
+        <!-- Message doux d'erreur -->
+        <p id="pin-feedback" class="h-6 text-xs sm:text-sm font-bold text-[#be123c] transition-opacity duration-200 opacity-0 flex items-center justify-center" role="status" aria-live="polite">
+          Presque… réessaie 😅
+        </p>
+
+        <!-- GRAND CLAVIER NUMÉRIQUE INTÉGRÉ (min-height 62px, font-size 1.5rem) -->
+        <div class="grid grid-cols-3 gap-3 w-full max-w-[304px] mx-auto mt-2">
+          <button type="button" data-digit="1" class="pin-keypad-btn big-key rounded-2xl flex items-center justify-center">1</button>
+          <button type="button" data-digit="2" class="pin-keypad-btn big-key rounded-2xl flex items-center justify-center">2</button>
+          <button type="button" data-digit="3" class="pin-keypad-btn big-key rounded-2xl flex items-center justify-center">3</button>
+          <button type="button" data-digit="4" class="pin-keypad-btn big-key rounded-2xl flex items-center justify-center">4</button>
+          <button type="button" data-digit="5" class="pin-keypad-btn big-key rounded-2xl flex items-center justify-center">5</button>
+          <button type="button" data-digit="6" class="pin-keypad-btn big-key rounded-2xl flex items-center justify-center">6</button>
+          <button type="button" data-digit="7" class="pin-keypad-btn big-key rounded-2xl flex items-center justify-center">7</button>
+          <button type="button" data-digit="8" class="pin-keypad-btn big-key rounded-2xl flex items-center justify-center">8</button>
+          <button type="button" data-digit="9" class="pin-keypad-btn big-key rounded-2xl flex items-center justify-center">9</button>
+
+          <button type="button" id="keypad-back" aria-label="Effacer le dernier chiffre" class="big-key rounded-2xl !bg-[#e0f2fe] !border-[#7dd3fc] !text-[#1a2433] flex items-center justify-center">
+            ⌫
+          </button>
+          <button type="button" data-digit="0" class="pin-keypad-btn big-key rounded-2xl flex items-center justify-center">0</button>
+          <button type="button" id="keypad-clear" aria-label="Tout effacer" class="big-key rounded-2xl !bg-[#f1f5f9] !border-[#cbd5e1] !text-sm !font-bold !text-[#1e293b] flex items-center justify-center">
+            Vider
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         ÉCRAN 2 : ENVELOPPE 3D ANIMÉE (MODE NORMAL ET MODE RETOUR)
+         ====================================================== -->
+    <section id="stage-envelope" class="stage stage-hidden w-full max-w-md mx-auto flex flex-col items-center justify-center text-center py-6">
+      <p id="envelope-title" class="font-hand text-4xl sm:text-[2.7rem] font-bold text-[#1a2433] mb-1">
+        Du 28 octobre au 28 novembre
+      </p>
+      <p id="envelope-subtitle" class="text-sm sm:text-base font-bold text-[#1e293b] mb-10">
+        30 petits mots gardés pour toi…
+      </p>
+
+      <div class="envelope-scene">
+        <div id="envelope-trigger" class="envelope-wrapper" role="button" tabindex="0" aria-label="Touche le sceau pour ouvrir l'enveloppe">
+          <!-- Corps arrière texturé -->
+          <div class="envelope-back">
+            <div class="envelope-liner"></div>
+          </div>
+
+          <!-- Premier post-it qui glisse hors de l'enveloppe -->
+          <div class="envelope-note-peek">
+            <div class="w-full flex items-center justify-between border-b border-[#9ecbf8] pb-1.5 mb-2">
+              <span class="font-hand text-xl text-[#1a2433] font-bold leading-none">#1</span>
+              <span id="envelope-peek-tag" class="text-[11px] tracking-widest uppercase text-[#1e293b] font-bold">28 oct.</span>
+            </div>
+            <div class="w-full space-y-2 mt-1">
+              <div class="h-1.5 bg-[#1e293b]/20 rounded-full w-11/12"></div>
+              <div class="h-1.5 bg-[#1e293b]/20 rounded-full w-4/5"></div>
+              <div class="h-1.5 bg-[#1e293b]/20 rounded-full w-2/3"></div>
+            </div>
+          </div>
+
+          <!-- Plis avant de l'enveloppe -->
+          <svg class="envelope-front-svg" viewBox="0 0 336 226" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="envLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fdfbf7" />
+                <stop offset="100%" stop-color="#edf5fd" />
+              </linearGradient>
+              <linearGradient id="envRight" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#faf8f4" />
+                <stop offset="100%" stop-color="#e7f1fb" />
+              </linearGradient>
+              <linearGradient id="envBottom" x1="0%" y1="100%" x2="0%" y2="0%">
+                <stop offset="0%" stop-color="#fcf6ec" />
+                <stop offset="100%" stop-color="#f3f8fe" />
+              </linearGradient>
+            </defs>
+            <polygon points="0,0 175,119 0,226" fill="url(#envLeft)" stroke="#cdddf0" stroke-width="1.2" />
+            <polygon points="336,0 161,119 336,226" fill="url(#envRight)" stroke="#cdddf0" stroke-width="1.2" />
+            <polygon points="0,226 168,106 336,226" fill="url(#envBottom)" stroke="#cdddf0" stroke-width="1.3" />
+          </svg>
+          <div class="envelope-paper-grain"></div>
+
+          <!-- Rabat triangulaire articulé en 3D -->
+          <div class="envelope-flap">
+            <svg class="w-full h-full drop-shadow-[0_6px_9px_rgba(30,41,59,0.14)]" viewBox="0 0 336 138" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="envTopFlap" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#fffdf9" />
+                  <stop offset="100%" stop-color="#ebf4fd" />
+                </linearGradient>
+              </defs>
+              <path d="M0,0 L336,0 L177,124 Q168,131 159,124 Z" fill="url(#envTopFlap)" stroke="#cadcf0" stroke-width="1.3" />
+            </svg>
+          </div>
+
+          <!-- Sceau de cire doré scintillant -->
+          <div class="wax-seal">
+            <svg viewBox="0 0 80 80" class="w-full h-full" aria-hidden="true">
+              <defs>
+                <radialGradient id="waxGoldGrad" cx="34%" cy="28%" r="72%">
+                  <stop offset="0%" stop-color="#fce5b0" />
+                  <stop offset="52%" stop-color="#dfa948" />
+                  <stop offset="100%" stop-color="#a87428" />
+                </radialGradient>
+              </defs>
+              <path d="M40 4 C47 3, 55 6, 61 11 C68 16, 74 23, 75 32 C77 41, 74 51, 69 59 C63 67, 54 73, 44 75 C34 77, 23 73, 15 66 C8 59, 4 49, 5 38 C6 28, 11 17, 19 11 C25 6, 33 5, 40 4 Z" fill="url(#waxGoldGrad)" />
+              <circle cx="40" cy="40" r="27" fill="none" stroke="rgba(255,250,235,0.75)" stroke-width="1.5" />
+              <path d="M40 31.5 C40 31.5 34.5 28 34.5 24.4 C34.5 22.8 35.8 21.5 37.3 21.5 C38.4 21.5 39.4 22.1 40 23 C40.6 22.1 41.6 21.5 42.7 21.5 C44.2 21.5 45.5 22.8 45.5 24.4 C45.5 28 40 31.5 40 31.5 Z" fill="#fffaf0" opacity="0.98" />
+              <text id="wax-seal-text" x="40" y="50" text-anchor="middle" fill="#fffaf0" font-family="Quicksand, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.4">28.10</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <p id="envelope-prompt" class="pulse-prompt mt-10 text-sm sm:text-base font-bold text-[#1a2433] transition-opacity duration-300">
+        Touche le sceau pour ouvrir 🫣
+      </p>
+
+      <!-- Bouton affiché uniquement en mode lien magique #retour -->
+      <button type="button" id="envelope-back-nichita" class="hidden mt-6 text-xs sm:text-sm font-bold text-[#1a2433] bg-white px-4 py-2.5 rounded-full border-2 border-[#cbd5e1] shadow-sm active:scale-95 transition">
+        Revenir aux 30 mots de Nichita
+      </button>
+    </section>
+
+    <!-- ======================================================
+         ÉCRAN 3 : LES 30 POST-IT (LECTURE + ANTI SCROLL RAPIDE)
+         ====================================================== -->
+    <section id="stage-notes" class="stage stage-hidden w-full max-w-md mx-auto flex flex-col min-h-[88dvh] justify-between py-1">
+
+      <!-- Barre supérieure bien contrastée et nette -->
+      <header class="w-full mb-3 sm:mb-4">
+        <div class="flex items-center justify-between gap-2 bg-white border-2 border-[#dbeafe] rounded-2xl px-3 py-2 shadow-sm">
+          <!-- Pilule compteur 1 / 30 (5 clics rapides < 2s = raccourci test secret) -->
+          <button type="button" id="progress-pill" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#e0f2fe] border border-[#7dd3fc] active:scale-95 transition" aria-label="Progression des post-it">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#0284c7]"></span>
+            <span id="note-counter" class="font-hand text-xl font-bold text-[#1a2433] tabular-nums leading-none">1 / 30</span>
+          </button>
+
+          <!-- Bouton Mur verrouillé ou débloqué : toujours net et lisible -->
+          <button type="button" id="wall-btn" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold rounded-xl px-3.5 py-2 border-2 transition active:scale-95">
+            🔒 Tout voir
+          </button>
+        </div>
+      </header>
+
+      <!-- Zone centrale : Post-it tactile swipeable -->
+      <div class="flex-1 flex flex-col items-center justify-center w-full">
+        <div id="card-touch-area" class="w-full px-1 py-2 flex items-center justify-center">
+          <div id="postit-outer" class="w-full transition-all duration-300">
+            <article id="postit-card" class="postit-card w-full min-h-[290px] sm:min-h-[324px] rounded-[18px] border-2 px-6 py-7 sm:px-8 sm:py-8 flex flex-col justify-between select-none">
+
+              <!-- Masking tape -->
+              <div id="card-washi" class="washi-tape"></div>
+
+              <!-- En-tête : numéro #1 à #30 + bouton Favori -->
+              <div class="relative z-10 flex items-center justify-between mb-3">
+                <div class="flex items-center gap-1.5">
+                  <span id="card-number" class="font-hand text-3xl sm:text-4xl font-bold leading-none text-[#1a2433]">#1</span>
+                  <span id="card-sparkle" class="hidden text-amber-500" aria-hidden="true">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z" />
+                    </svg>
+                  </span>
+                </div>
+
+                <!-- Bouton cœur Favori bien lisible -->
+                <button type="button" id="fav-btn" aria-label="Ajouter aux favoris" aria-pressed="false" class="inline-flex items-center justify-center gap-1 min-w-[44px] h-11 px-2.5 -mr-1.5 rounded-full bg-white/85 border border-[#cbd5e1] active:scale-90 transition shadow-sm">
+                  <span id="fav-heart-emoji" class="text-xl leading-none" aria-hidden="true">🤍</span>
+                </button>
+              </div>
+
+              <!-- Texte du post-it en encre foncée très nette -->
+              <div class="relative z-10 flex-1 flex items-center my-2">
+                <p id="card-text" class="text-[1.04rem] sm:text-[1.12rem] leading-[1.74] text-[#1a2433] font-semibold whitespace-pre-line"></p>
+              </div>
+
+              <!-- Pied discret mais parfaitement lisible -->
+              <div class="relative z-10 mt-4 pt-3 border-t border-[#1e293b]/15 flex items-center justify-between text-xs text-[#1e293b]">
+                <span id="card-footer-left" class="font-hand text-lg font-bold leading-none">Le tout début ✨</span>
+                <span id="card-footer-right" class="font-bold tracking-wide">28.10, 28.11</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Contrôles de navigation + actions spéciales sur le #30 -->
+        <div class="w-full flex flex-col items-center mt-4 gap-3">
+          <div class="w-full flex items-center justify-between gap-2 px-1">
+            <button type="button" id="btn-prev" aria-label="Post-it précédent" class="inline-flex items-center justify-center gap-1.5 min-h-[48px] px-4 py-2.5 rounded-2xl bg-white hover:bg-[#f0f9ff] active:scale-95 border-2 border-[#cbd5e1] shadow-sm text-sm font-bold text-[#1a2433] transition disabled:opacity-45 disabled:cursor-not-allowed disabled:active:scale-100">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+              <span>Précédent</span>
+            </button>
+
+            <span id="swipe-hint-label" class="text-xs text-[#1e293b] font-bold select-none text-center">
+              Glisse au doigt
+            </span>
+
+            <button type="button" id="btn-next" aria-label="Post-it suivant" class="inline-flex items-center justify-center gap-1.5 min-h-[48px] px-4 py-2.5 rounded-2xl bg-white hover:bg-[#f0f9ff] active:scale-95 border-2 border-[#cbd5e1] shadow-sm text-sm font-bold text-[#1a2433] transition disabled:opacity-45 disabled:cursor-not-allowed disabled:active:scale-100">
+              <span>Suivant</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Actions affichées uniquement sous le post-it #30 en mode normal -->
+          <div id="final-actions-container" class="hidden w-full flex flex-col items-center gap-2.5 pt-1">
+            <button type="button" id="btn-open-gift" class="gift-cta-btn w-full min-h-[54px] py-3.5 px-5 rounded-2xl text-white font-bold text-sm sm:text-base tracking-wide active:scale-[0.97] transition flex items-center justify-center gap-2">
+              <span>🎁 Un dernier truc pour toi…</span>
+            </button>
+
+            <div class="w-full grid grid-cols-2 gap-2.5">
+              <button type="button" id="btn-replay" class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 py-2.5 rounded-2xl bg-white hover:bg-[#f0f9ff] text-[#1a2433] border-2 border-[#cbd5e1] text-xs font-bold shadow-sm active:scale-95 transition">
+                <span>Relire depuis le début</span>
+              </button>
+
+              <button type="button" id="btn-reopen-envelope" class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 py-2.5 rounded-2xl bg-white hover:bg-[#fffbeb] text-[#1a2433] border-2 border-[#fcd34d] text-xs font-bold shadow-sm active:scale-95 transition">
+                <span>Revoir l'enveloppe</span>
+              </button>
+            </div>
+
+            <!-- Petit indice cliquable discret pour ouvrir la pop up À ton tour même sans swiper -->
+            <button type="button" id="btn-hint-your-turn" class="mt-0.5 text-xs font-bold text-[#1e293b] underline decoration-[#0284c7] underline-offset-4 py-1.5 px-3 rounded-full active:scale-95 transition">
+              Tu en veux encore ? Glisse encore une fois 😏
+            </button>
+          </div>
+
+          <!-- Action en mode lecture lien magique #retour -->
+          <div id="return-mode-footer" class="hidden w-full flex flex-col items-center pt-1">
+            <button type="button" id="btn-back-to-nichita" class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-2xl bg-white hover:bg-[#f0f9ff] text-[#1a2433] border-2 border-[#cbd5e1] text-xs font-bold shadow-sm active:scale-95 transition">
+              Revenir aux 30 mots de Nichita
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barre de progression nette en bas -->
+      <footer class="w-full mt-4 pt-1">
+        <div class="w-full h-2 bg-white border border-[#cbd5e1] rounded-full overflow-hidden shadow-inner">
+          <div id="progress-fill" class="h-full rounded-full bg-gradient-to-r from-[#0284c7] via-[#38bdf8] to-[#f59e0b] transition-all duration-300 ease-out" style="width: 3.33%;"></div>
+        </div>
+      </footer>
+
+    </section>
+
+    <!-- ======================================================
+         ÉCRAN 4 : DÉFI CADEAU ANTI TRICHE (25s, 3 ESSAIS, ÉCOUTEURS)
+         ====================================================== -->
+    <section id="stage-gift" class="stage stage-hidden w-full max-w-md mx-auto py-1">
+      <div class="bg-white border-2 border-white rounded-3xl shadow-[0_24px_54px_-16px_rgba(30,41,59,0.22)] px-4 py-5 sm:px-6 sm:py-6 text-center">
+
+        <!-- ÉCRAN 4A : INTRODUCTION (QUESTION CACHÉE) -->
+        <div id="gift-view-intro" class="hidden flex-col items-center">
+          <button type="button" class="owner-gift-reset mx-auto mb-3 w-16 h-16 rounded-2xl bg-[#fff5cc] border-2 border-[#f59e0b] shadow-sm flex items-center justify-center text-4xl cursor-pointer active:scale-95 transition" aria-label="Cadeau surprise">
+            🎁
+          </button>
+
+          <h2 class="font-hand text-3xl sm:text-4xl font-bold text-[#1a2433] leading-tight">
+            Petit défi surprise 😏
+          </h2>
+
+          <div class="mt-4 w-full bg-[#fffbeb] border-2 border-[#fcd34d] rounded-2xl px-4 py-4 text-left">
+            <p class="text-xs sm:text-[0.9rem] leading-relaxed font-semibold text-[#1a2433]">
+              Une seule question à répondre de tête pour débloquer ton cadeau ! Tu auras 25 secondes chrono et 3 essais max. Attention, interdiction de quitter la page, changer d'application ou recharger pendant le chrono, sinon tout s'annule instantanément 👀
+            </p>
+          </div>
+
+          <button type="button" id="btn-start-challenge" class="mt-5 w-full min-h-[54px] py-3.5 px-5 rounded-2xl bg-gradient-to-r from-[#0284c7] via-[#0ea5e9] to-[#f59e0b] text-white font-bold text-sm sm:text-base shadow-lg active:scale-[0.97] transition">
+            Je suis prête, lance le chrono ! ⏱️
+          </button>
+
+          <button type="button" class="btn-return-notes mt-3.5 inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1e293b] bg-[#f1f5f9] border border-[#cbd5e1] py-2.5 px-4 rounded-full active:scale-95 transition">
+            <span>Revenir aux post-it</span>
+          </button>
+        </div>
+
+        <!-- ÉCRAN 4B : CHRONO ACTIF 25 SECONDES, 3 ESSAIS, GRAND CLAVIER -->
+        <div id="gift-view-active" class="hidden flex-col items-center">
+          <!-- En-tête : gros emoji chrono, badge essais restants, compteur -->
+          <div class="w-full flex items-center justify-between gap-2 mb-2.5">
+            <button type="button" class="owner-gift-reset w-12 h-12 rounded-2xl bg-[#e0f2fe] border-2 border-[#7dd3fc] shadow-sm flex items-center justify-center text-3xl cursor-pointer active:scale-95 transition" aria-label="Chrono en cours">
+              ⏱️
+            </button>
+
+            <span id="attempt-badge" class="px-3.5 py-1.5 rounded-full bg-[#e0f2fe] border border-[#0284c7] text-xs font-bold text-[#1a2433]">
+              3 essais
+            </span>
+
+            <div id="timer-display" class="text-3xl font-bold text-[#0284c7] tabular-nums leading-none min-w-[58px] text-right transition-colors">
+              25s
+            </div>
+          </div>
+
+          <!-- Barre visuelle fluide de 25 secondes -->
+          <div class="w-full h-3 bg-[#e2e8f0] rounded-full overflow-hidden shadow-inner mb-3.5">
+            <div id="timer-bar" class="h-full rounded-full bg-gradient-to-r from-[#0284c7] via-[#38bdf8] to-[#f59e0b] transition-[width] duration-75 ease-linear" style="width: 100%;"></div>
+          </div>
+
+          <!-- Question révélée uniquement ici -->
+          <h2 class="text-base sm:text-lg font-bold text-[#1a2433] leading-snug">
+            Quelle est ma date de naissance exacte ? 🎂
+          </h2>
+
+          <!-- 8 cases bien espacées J J / M M / A A A A -->
+          <div id="bday-slots-wrap" class="flex items-center justify-center gap-1.5 mt-3 mb-1 w-full">
+            <span class="bday-slot w-8 h-10 sm:w-9 sm:h-11 rounded-xl border-2 border-[#94a3b8] bg-white flex items-center justify-center text-base sm:text-lg font-bold text-[#475569]">J</span>
+            <span class="bday-slot w-8 h-10 sm:w-9 sm:h-11 rounded-xl border-2 border-[#94a3b8] bg-white flex items-center justify-center text-base sm:text-lg font-bold text-[#475569]">J</span>
+            <span class="text-[#1e293b] font-bold text-base px-0.5 select-none">/</span>
+            <span class="bday-slot w-8 h-10 sm:w-9 sm:h-11 rounded-xl border-2 border-[#94a3b8] bg-white flex items-center justify-center text-base sm:text-lg font-bold text-[#475569]">M</span>
+            <span class="bday-slot w-8 h-10 sm:w-9 sm:h-11 rounded-xl border-2 border-[#94a3b8] bg-white flex items-center justify-center text-base sm:text-lg font-bold text-[#475569]">M</span>
+            <span class="text-[#1e293b] font-bold text-base px-0.5 select-none">/</span>
+            <span class="bday-slot w-8 h-10 sm:w-9 sm:h-11 rounded-xl border-2 border-[#94a3b8] bg-white flex items-center justify-center text-base sm:text-lg font-bold text-[#475569]">A</span>
+            <span class="bday-slot w-8 h-10 sm:w-9 sm:h-11 rounded-xl border-2 border-[#94a3b8] bg-white flex items-center justify-center text-base sm:text-lg font-bold text-[#475569]">A</span>
+            <span class="bday-slot w-8 h-10 sm:w-9 sm:h-11 rounded-xl border-2 border-[#94a3b8] bg-white flex items-center justify-center text-base sm:text-lg font-bold text-[#475569]">A</span>
+            <span class="bday-slot w-8 h-10 sm:w-9 sm:h-11 rounded-xl border-2 border-[#94a3b8] bg-white flex items-center justify-center text-base sm:text-lg font-bold text-[#475569]">A</span>
+          </div>
+
+          <!-- Feedback rapide en cas d'échec -->
+          <p id="bday-feedback" class="h-6 text-xs sm:text-sm font-bold text-[#be123c] transition-opacity duration-200 opacity-0 flex items-center justify-center" role="status" aria-live="polite">
+            Raté 😅 Il te reste 2 essais !
+          </p>
+
+          <!-- GRAND CLAVIER NUMÉRIQUE INTÉGRÉ (min-height 58px, font-size 1.5rem) -->
+          <div class="grid grid-cols-3 gap-2.5 w-full max-w-[304px] mx-auto mt-1">
+            <button type="button" data-bday-digit="1" class="bday-key-btn big-key-bday rounded-2xl flex items-center justify-center">1</button>
+            <button type="button" data-bday-digit="2" class="bday-key-btn big-key-bday rounded-2xl flex items-center justify-center">2</button>
+            <button type="button" data-bday-digit="3" class="bday-key-btn big-key-bday rounded-2xl flex items-center justify-center">3</button>
+            <button type="button" data-bday-digit="4" class="bday-key-btn big-key-bday rounded-2xl flex items-center justify-center">4</button>
+            <button type="button" data-bday-digit="5" class="bday-key-btn big-key-bday rounded-2xl flex items-center justify-center">5</button>
+            <button type="button" data-bday-digit="6" class="bday-key-btn big-key-bday rounded-2xl flex items-center justify-center">6</button>
+            <button type="button" data-bday-digit="7" class="bday-key-btn big-key-bday rounded-2xl flex items-center justify-center">7</button>
+            <button type="button" data-bday-digit="8" class="bday-key-btn big-key-bday rounded-2xl flex items-center justify-center">8</button>
+            <button type="button" data-bday-digit="9" class="bday-key-btn big-key-bday rounded-2xl flex items-center justify-center">9</button>
+
+            <button type="button" id="bday-back-btn" aria-label="Effacer le dernier chiffre" class="big-key-bday rounded-2xl !bg-[#e0f2fe] !border-[#7dd3fc] !text-[#1a2433] flex items-center justify-center">
+              ⌫
+            </button>
+            <button type="button" data-bday-digit="0" class="bday-key-btn big-key-bday rounded-2xl flex items-center justify-center">0</button>
+            <button type="button" id="bday-clear-btn" class="big-key-bday rounded-2xl !bg-[#f1f5f9] !border-[#cbd5e1] !text-sm !font-bold !text-[#1e293b] flex items-center justify-center">
+              Vider
+            </button>
+          </div>
+        </div>
+
+        <!-- ÉCRAN 4C : VICTOIRE & TICKET CADEAU ÉCOUTEURS -->
+        <div id="gift-view-won" class="hidden flex-col items-center">
+          <button type="button" class="owner-gift-reset mx-auto mb-2.5 w-16 h-16 rounded-2xl bg-[#fff5cc] border-2 border-[#f59e0b] shadow-sm flex items-center justify-center text-4xl cursor-pointer active:scale-95 transition" aria-label="Victoire">
+            🎉
+          </button>
+
+          <span id="won-speed-badge" class="inline-block px-4 py-1.5 rounded-full bg-[#1e293b] text-white text-xs sm:text-sm font-bold tracking-wide shadow-sm">
+            Trouvé en 8 secondes ! 🔥
+          </span>
+
+          <!-- Ticket cadeau doré à bordure pointillée -->
+          <div class="gift-ticket mt-4 w-full rounded-2xl p-4 sm:p-5 text-center">
+            <h2 class="font-hand text-3xl sm:text-[2.1rem] font-bold text-[#1a2433] leading-tight mb-3">
+              🎧 Bon pour tes nouveaux écouteurs !
+            </h2>
+
+            <p class="text-xs sm:text-[0.92rem] leading-relaxed text-[#1a2433] font-semibold">
+              Tu m'avais dit que tu n'avais pas de bons écouteurs… Récemment j'en ai pris pour moi et ils sont vraiment incroyables, super son, grosse autonomie et réduction de bruit 👌🏼 Du coup tu viens officiellement de gagner les mêmes ! Fais une capture d'écran de ce ticket et envoie la moi sur Snap pour réclamer ton cadeau 🎁😊
+            </p>
+          </div>
+
+          <button type="button" class="btn-return-notes mt-5 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#1a2433] border-2 border-[#cbd5e1] text-xs sm:text-sm font-bold shadow-sm active:scale-95 transition">
+            <span>Revenir aux post-it</span>
+          </button>
+        </div>
+
+        <!-- ÉCRAN 4D : TRICHE DÉTECTÉE -->
+        <div id="gift-view-cheated" class="hidden flex-col items-center">
+          <button type="button" class="owner-gift-reset mx-auto mb-3 px-4 h-16 rounded-2xl bg-[#ffe4e6] border-2 border-[#fb7185] shadow-sm flex items-center justify-center text-3xl cursor-pointer active:scale-95 transition" aria-label="Triche détectée">
+            👀😹
+          </button>
+
+          <h2 class="font-hand text-3xl sm:text-4xl font-bold text-[#1a2433] leading-tight">
+            Prise en flagrant délit l'espionne ! 👀😹
+          </h2>
+
+          <p class="mt-3 text-sm sm:text-[0.95rem] leading-relaxed text-[#1a2433] font-semibold">
+            Tu as quitté la page pendant le chrono… Le défi est annulé 😅
+          </p>
+
+          <button type="button" class="btn-return-notes mt-6 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#1a2433] border-2 border-[#cbd5e1] text-xs sm:text-sm font-bold shadow-sm active:scale-95 transition">
+            <span>Revenir aux post-it</span>
+          </button>
+        </div>
+
+        <!-- ÉCRAN 4E : TEMPS ÉCOULÉ OU 3 ESSAIS ÉPUISÉS -->
+        <div id="gift-view-failed" class="hidden flex-col items-center">
+          <button type="button" class="owner-gift-reset mx-auto mb-3 px-4 h-16 rounded-2xl bg-[#fff5cc] border-2 border-[#f59e0b] shadow-sm flex items-center justify-center text-3xl cursor-pointer active:scale-95 transition" aria-label="Défi terminé">
+            ⏱️😭
+          </button>
+
+          <h2 class="font-hand text-3xl sm:text-4xl font-bold text-[#1a2433] leading-tight">
+            Trop tard ou plus d'essais 😭
+          </h2>
+
+          <p class="mt-3 text-sm sm:text-[0.95rem] leading-relaxed text-[#1a2433] font-semibold">
+            C'était le 26 juin 2007… Tu te rattraperas en vrai 😅
+          </p>
+
+          <button type="button" class="btn-return-notes mt-6 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#1a2433] border-2 border-[#cbd5e1] text-xs sm:text-sm font-bold shadow-sm active:scale-95 transition">
+            <span>Revenir aux post-it</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================
+       POP UP TAQUINE « À TON TOUR » (SWIPE APRÈS LE #30)
+       ====================================================== -->
+  <div id="your-turn-popup" role="dialog" aria-modal="true" aria-label="À ton tour" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0f172a]/45 backdrop-blur-sm transition-opacity duration-300 popup-backdrop-hidden">
+    <div class="popup-card-scale w-full max-w-sm bg-white border-2 border-[#dbeafe] rounded-3xl shadow-2xl px-6 py-6 text-center">
+      <div class="mx-auto mb-3 px-4 h-14 inline-flex items-center justify-center rounded-2xl bg-[#dceeff] border border-[#93c5fd] text-3xl">
+        👀😏
+      </div>
+      <h2 class="font-hand text-3xl sm:text-4xl font-bold text-[#1a2433] leading-tight">
+        Hé ho, t'as déjà tout lu ! 😹
+      </h2>
+      <p class="mt-3 text-sm leading-relaxed text-[#1a2433] font-semibold">
+        Si tu en veux encore, c'est à ton tour maintenant 😏 Écris tes propres petits mots pour moi !
+      </p>
+      <div class="mt-5 flex flex-col gap-2.5">
+        <button type="button" id="popup-open-studio-btn" class="w-full min-h-[50px] py-3 px-4 rounded-2xl bg-gradient-to-r from-[#0284c7] via-[#0ea5e9] to-[#f59e0b] text-white font-bold text-sm shadow-md active:scale-95 transition">
+          ✍️ Écrire mes petits mots
+        </button>
+        <button type="button" id="popup-stay-30-btn" class="w-full min-h-[44px] py-2.5 px-4 rounded-2xl bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#1a2433] border border-[#cbd5e1] font-bold text-xs sm:text-sm active:scale-95 transition">
+          Plus tard
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================
+       VUE « TOUT VOIR » (MUR DE POST-IT OPAQUE HAUTE LISIBILITÉ)
+       ====================================================== -->
+  <div id="wall-modal" role="dialog" aria-modal="true" aria-label="Mur des 30 mots" class="fixed inset-0 z-40 flex flex-col bg-[#f4f7fb] transition-all duration-300 modal-hidden">
+    <!-- En-tête fixe parfaitement net -->
+    <div class="w-full bg-white border-b-2 border-[#dce6f2] shadow-sm">
+      <div class="w-full max-w-2xl mx-auto px-4 py-3.5 flex items-center justify-between gap-2">
+        <h2 id="wall-modal-title" class="font-hand text-3xl font-bold text-[#1a2433] leading-none">Mur des 30 mots ✨</h2>
+        <button type="button" id="close-wall-btn" aria-label="Fermer le mur" class="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 py-2 rounded-xl bg-[#1e293b] text-white text-xs sm:text-sm font-bold shadow-sm active:scale-95 transition">
+          <span>Fermer</span>
+          <span class="text-base leading-none" aria-hidden="true">✕</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Contenu scrollable du mur -->
+    <div class="flex-1 overflow-y-auto px-4 pt-4 pb-10">
+      <div class="w-full max-w-2xl mx-auto">
+
+        <!-- Carte mise en avant bien lisible : À ton tour -->
+        <button type="button" id="wall-open-studio-btn" class="w-full mb-4 p-4 rounded-2xl bg-gradient-to-r from-[#dceeff] via-[#fff5cc] to-[#ffe5d4] border-2 border-[#93c5fd] shadow-sm active:scale-[0.98] transition flex items-center justify-between gap-3 text-left">
+          <div class="flex items-center gap-3">
+            <span class="w-11 h-11 rounded-xl bg-white border border-[#cbd5e1] flex items-center justify-center text-xl shrink-0 shadow-sm">✍️</span>
+            <span class="text-sm font-bold text-[#1a2433] leading-snug">
+              À ton tour ? Écris tes petits mots pour Nichita
+            </span>
+          </div>
+          <span class="text-[#1a2433] font-bold text-xl shrink-0">›</span>
+        </button>
+
+        <!-- Onglets de filtre très contrastés -->
+        <div id="wall-filter-bar" class="mb-5 flex items-center justify-center gap-2.5">
+          <button type="button" id="filter-all" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#1e293b] text-white border-2 border-[#1e293b] shadow-sm transition active:scale-95">
+            Tous (<span id="wall-all-count">30</span>)
+          </button>
+          <button type="button" id="filter-favs" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#1e293b] border-2 border-[#cbd5e1] shadow-sm transition active:scale-95">
+            Mes favoris ❤️ (<span id="fav-count">0</span>)
+          </button>
+        </div>
+
+        <!-- Grille des post-it opaques avec texte complet très lisible -->
+        <div id="grid-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+
+        <div id="grid-empty-favs" class="hidden max-w-sm mx-auto text-center py-10 px-5 bg-white rounded-3xl border-2 border-[#cbd5e1] shadow-sm mt-4">
+          <p class="font-hand text-2xl font-bold text-[#1a2433]">Aucun favori pour l'instant 🫣</p>
+          <p class="text-xs sm:text-sm text-[#1e293b] font-semibold mt-1.5">Touche le petit cœur sur tes post-it préférés pour les retrouver ici.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================
+       ÉCRAN 5 : ATELIER INTERACTIF « À TON TOUR ✍️ »
+       ====================================================== -->
+  <div id="studio-modal" role="dialog" aria-modal="true" aria-label="Atelier À ton tour" class="fixed inset-0 z-[60] flex flex-col bg-[#f4f7fb] transition-all duration-300 modal-hidden">
+    <!-- En-tête fixe -->
+    <div class="w-full bg-white border-b-2 border-[#dce6f2] shadow-sm">
+      <div class="w-full max-w-lg mx-auto px-4 py-3.5 flex items-center justify-between gap-2">
+        <h2 class="font-hand text-3xl font-bold text-[#1a2433] leading-none">À ton tour ✍️</h2>
+        <button type="button" id="close-studio-btn" aria-label="Fermer l'atelier" class="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 py-2 rounded-xl bg-[#1e293b] text-white text-xs sm:text-sm font-bold shadow-sm active:scale-95 transition">
+          <span>Fermer</span>
+          <span class="text-base leading-none" aria-hidden="true">✕</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Contenu scrollable -->
+    <div class="flex-1 overflow-y-auto px-4 pt-4 pb-10">
+      <div class="w-full max-w-lg mx-auto space-y-4">
+        <p class="text-xs sm:text-sm font-bold text-[#1a2433] text-center">
+          Écris tes petits mots pour Nichita, même juste 2 ou 3 😊 Tout est sauvegardé automatiquement.
+        </p>
+
+        <!-- Carte de création / modification de post-it -->
+        <div id="studio-composer-card" class="rounded-2xl border-2 p-4 shadow-sm transition-colors duration-200" style="background-color: #dceeff; border-color: #a8d4fb;">
+          <!-- Sélecteur des 6 teintes pastel opaques -->
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-bold text-[#1a2433]">Couleur du post-it :</span>
+            <div id="studio-color-picker" class="flex items-center gap-2">
+              <button type="button" data-color-idx="0" aria-label="Bleu ciel" class="studio-color-dot w-7 h-7 rounded-full border-2 shadow-sm transition-transform" style="background-color: #dceeff; border-color: #0284c7;"></button>
+              <button type="button" data-color-idx="1" aria-label="Jaune beurre" class="studio-color-dot w-7 h-7 rounded-full border-2 shadow-sm transition-transform" style="background-color: #fff5cc; border-color: #d97706;"></button>
+              <button type="button" data-color-idx="2" aria-label="Pêche" class="studio-color-dot w-7 h-7 rounded-full border-2 shadow-sm transition-transform" style="background-color: #ffe5d4; border-color: #ea580c;"></button>
+              <button type="button" data-color-idx="3" aria-label="Lavande" class="studio-color-dot w-7 h-7 rounded-full border-2 shadow-sm transition-transform" style="background-color: #ede4ff; border-color: #7c3aed;"></button>
+              <button type="button" data-color-idx="4" aria-label="Menthe douce" class="studio-color-dot w-7 h-7 rounded-full border-2 shadow-sm transition-transform" style="background-color: #dcf7eb; border-color: #059669;"></button>
+              <button type="button" data-color-idx="5" aria-label="Rose poudré" class="studio-color-dot w-7 h-7 rounded-full border-2 shadow-sm transition-transform" style="background-color: #ffe2ec; border-color: #db2777;"></button>
+            </div>
+          </div>
+
+          <textarea id="studio-textarea" rows="3" maxlength="360" placeholder="Écris ton petit mot ici…" class="w-full rounded-xl bg-white border-2 border-[#cbd5e1] px-3.5 py-3 text-sm font-semibold text-[#1a2433] placeholder:text-[#64748b] focus:outline-none focus:border-[#0284c7] resize-none"></textarea>
+
+          <div class="mt-3 flex items-center gap-2">
+            <button type="button" id="studio-add-btn" class="flex-1 min-h-[48px] py-2.5 px-4 rounded-xl bg-[#1e293b] hover:bg-[#0f172a] text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">
+              ➕ Ajouter ce post-it
+            </button>
+            <button type="button" id="studio-cancel-edit-btn" class="hidden min-h-[48px] py-2.5 px-3.5 rounded-xl bg-white border-2 border-[#cbd5e1] text-[#1a2433] font-bold text-xs active:scale-95 transition">
+              Annuler
+            </button>
+          </div>
+        </div>
+
+        <!-- En-tête compteur et liste des post-it ajoutés -->
+        <div class="flex items-center justify-between px-1">
+          <span class="text-xs font-bold text-[#1e293b] uppercase tracking-wider">Tes petits mots</span>
+          <span id="studio-count-badge" class="px-3 py-1 rounded-full bg-white border border-[#cbd5e1] text-xs font-bold text-[#1a2433]">
+            0 mot prêt
+          </span>
+        </div>
+
+        <div id="studio-notes-list" class="space-y-3"></div>
+
+        <!-- Boutons d'envoi clairs (visibles dès qu'il y a au moins 1 note) -->
+        <div id="studio-share-box" class="hidden pt-2 space-y-2.5">
+          <button type="button" id="studio-copy-snap-btn" class="w-full min-h-[52px] py-3 px-4 rounded-2xl bg-[#0284c7] hover:bg-[#0369a1] text-white font-bold text-sm shadow-md active:scale-[0.98] transition">
+            📋 Copier en message pour Snap
+          </button>
+          <button type="button" id="studio-copy-link-btn" class="w-full min-h-[52px] py-3 px-4 rounded-2xl bg-gradient-to-r from-[#d97706] via-[#f59e0b] to-[#0284c7] text-white font-bold text-sm shadow-md active:scale-[0.98] transition">
+            🔗 Copier le lien magique
+          </button>
+
+          <!-- Zone de secours si le presse-papiers du navigateur intégré est bloqué -->
+          <div id="studio-fallback-box" class="hidden rounded-2xl bg-white border-2 border-[#0284c7] p-3.5 text-left space-y-2">
+            <p class="text-xs font-bold text-[#1a2433]">
+              Sélectionne et copie directement le texte ci-dessous :
+            </p>
+            <textarea id="studio-fallback-text" rows="3" readonly class="w-full rounded-xl bg-[#f8fafc] border border-[#cbd5e1] p-2.5 text-xs font-semibold text-[#1a2433]"></textarea>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ============================================================
+         1. LES 30 TEXTES EXACTS (ZÉRO GRAND TIRET, ZÉRO DEMI TIRET)
+         ============================================================ */
+      const NICHITA_NOTES = [
+        "Tout a commencé le 28 octobre, le jour où l'espionne a retrouvé mon Snap 😏 Et le 29, on a tellement parlé… C'était intense, immersif et vraiment unique 🫣",
+        "J'aime tellement quand tu m'appelles par mon prénom. Juste t'entendre dire « Nichita », peu importe le moment, je trouve ça magnifique 😍",
+        "Tes yeux bleus 😍 J'avoue, j'ai mis un peu de temps à le remarquer 😅 mais ils ont l'éclat d'un ciel clair après la pluie, impossible de ne pas m'y perdre 🫣",
+        "La manière dont tu me regardes 🫣 Il y a dans ton regard une douceur et une sincérité qui me touchent à chaque fois ☺️",
+        "Ton sourire est contagieux 😊 Dès que tu souris, ça m'illumine et c'est impossible pour moi de ne pas sourire à mon tour 😭🤭",
+        "Ta façon de t'habiller 👌🏼 Tu as un style qui te va tellement bien, franchement tu es magnifique à mes yeux MARRONS 😁",
+        "Ta manière de parler et de t'exprimer 🙂‍↕️ J'aime juste t'écouter, peu importe le sujet 😌",
+        "Ta beauté dans l'ensemble 😍 Pas juste physiquement, mais tout ce que tu dégages naturellement au quotidien ✨",
+        "Quand tu portes tes lunettes 🫣 C'est un tout petit détail, mais j'adore te voir avec 😍",
+        "Quand tu es concentrée sur quelque chose 😏 J'adore t'observer dans ta bulle dans ces moments là ☺️",
+        "Ta voix à la chorale 😌 C'est toujours celle qui porte le groupe, avec cette petite subtilité unique qu'on reconnaît direct 👌🏼",
+        "Petit aveu sur la chorale 🤭 à côté de toi, je baisse exprès ma voix juste pour t'entendre. Quand tu m'as demandé « pourquoi tu chantes pas ? », c'était juste parce que ta voix méritait toute la place 😅😹",
+        "Même quand tu parles simplement, ta voix a un truc presque trop parfait 💆🏼 Elle remplit le vide et apaise mes oreilles 😌",
+        "La paix que je ressens à tes côtés 💆🏼 C'est doux, intense et tellement rare, un vrai calme qui fait du bien à l'âme 😌",
+        "Le fait que mon cœur change de rythme dès que tu es là 😭😂 Pas par stress, juste dans le plus beau des sens ❤️",
+        "Avec toi, je n'ai pas peur de ce que je vais dire ou faire 🙂‍↕️ Je me sens juste bien et à ma place 🤗",
+        "J'adore quand tu t'énerves… mais uniquement en vrai ! 😂 Par message je déteste ça 😬 mais en face, ton attitude est trop mignonne, promis je ne le fais même pas exprès 🫣😅",
+        "Même quand on se chamaille, j'aime l'ambiance entre nous 😹 Ça rend nos moments encore plus vrais 😏",
+        "Toutes nos conversations, des plus légères aux plus sérieuses 🙂 J'apprécie chaque seconde passée à échanger avec toi 😊",
+        "Même quand on se fâche, je n'ai jamais vraiment cette sensation d'être en colère contre toi 🤷🏽 Ce que je ressens reste toujours plus fort ❤️",
+        "Notre petite télépathie 🫣 Quand je pense à toi ou que j'attends ton message, je le sens arriver… et tu me réponds pile à ce moment là 🥴😂",
+        "Quand je suis triste ou pas bien, tu arrives à me remonter le moral sans même que je m'en rende compte sur le coup 🤗❤️",
+        "Ta relation avec tes sœurs 😊 Voir à quel point vous vous entendez bien et comment tu es avec elles, je trouve ça vraiment beau 🙂‍↕️",
+        "Ton ouverture 🤗 Tu es tellement vraie que tu me donnes envie de m'ouvrir à mon tour ☺️",
+        "Cette envie qu'on a tous les deux de faire des efforts et d'être là pour les besoins de l'autre 🙌🏼 C'est précieux ❤️",
+        "Grâce à toi, je découvre des parties de moi même que je ne voyais même pas avant 🤷🏽 Tu m'aides à mieux me connaître 😊",
+        "Toutes ces émotions nouvelles et uniques que je découvre en même temps que je te découvre 🫣 C'est une sensation vraiment à part 😌",
+        "La profondeur et la petite complexité de ce qu'on partage 🙂‍↕️ Ce n'est pas banal, et c'est exactement ce qui rend tout ça aussi spécial 👌🏼",
+        "En un mois seulement, nos échanges de tous les jours ont pris une vraie place dans mon quotidien… J'aurais déjà du mal à m'en passer 🫣☺️",
+        "Du 28 octobre au 28 novembre. Un mois déjà… Merci pour tout ce qu'on partage, c'est une belle étape de ma vie. J'ai hâte de voir ce que Dieu réserve de ton côté comme du mien ❤️🙌🏼"
+      ];
+
+      /* ============================================================
+         2. CONSTANTES, 6 COULEURS PASTEL OPAQUES & CLÉS LOCALSTORAGE
+         ============================================================ */
+      const PASTEL_THEMES = [
+        { bg: '#dceeff', border: '#9ecbf8', num: '#1a2433', washi: 'rgba(251, 191, 36, 0.72)' },
+        { bg: '#fff5cc', border: '#ead076', num: '#1a2433', washi: 'rgba(96, 165, 250, 0.68)' },
+        { bg: '#ffe5d4', border: '#f3b794', num: '#1a2433', washi: 'rgba(125, 211, 252, 0.72)' },
+        { bg: '#ede4ff', border: '#c4aef8', num: '#1a2433', washi: 'rgba(251, 191, 36, 0.68)' },
+        { bg: '#dcf7eb', border: '#96dabf', num: '#1a2433', washi: 'rgba(251, 113, 133, 0.58)' },
+        { bg: '#ffe2ec', border: '#f1a8c2', num: '#1a2433', washi: 'rgba(125, 211, 252, 0.72)' }
+      ];
+
+      const THEME_FINAL = {
+        bg: 'linear-gradient(155deg, #e5f3ff 0%, #fffdf5 52%, #fef1c7 100%)',
+        border: 'transparent',
+        num: '#92400e',
+        washi: 'rgba(245, 158, 11, 0.78)'
+      };
+
+      const SPEED_MESSAGES = [
+        "Doucement l'espionne 👀😹 Prends ton temps pour lire chaque petit mot, j'y ai mis tout mon cœur 🫣",
+        "Hé ho, c'est pas une course ! 😅 Promis ça vaut le coup de lire sans rusher 😊",
+        "Toujours aussi pressée 😹 Respire, savoure un peu quand même 💆🏼"
+      ];
+
+      const ROTATIONS = [-1.2, 1.0, -0.7, 1.1, -0.9, 0.8];
+      const SLOT_PLACEHOLDERS = ['J', 'J', 'M', 'M', 'A', 'A', 'A', 'A'];
+
+      const SECRET_PIN = '2810';
+      const BIRTHDAY_ANSWER = '26062007';
+      const CHALLENGE_DURATION_MS = 25000;
+      const MAX_CHALLENGE_ATTEMPTS = 3;
+
+      const STORAGE_KEY_MAX_UNLOCKED = 'unMois_maxUnlocked_v2';
+      const STORAGE_KEY_FAVS = 'unMois_favorites_v2';
+      const STORAGE_KEY_GIFT_STATE = 'unMois_challengeStatus_v2';
+      const STORAGE_KEY_GIFT_TIME = 'unMois_challengeTime_v2';
+      const STORAGE_KEY_STUDIO_NOTES = 'unMois_herOwnNotes_v2';
+
+      /* ============================================================
+         3. ÉTAT GLOBAL DE L'APPLICATION
+         ============================================================ */
+      let currentStage = 'lock'; // 'lock' | 'envelope' | 'notes' | 'gift'
+      let isReturnMode = false;
+      let returnNotes = []; // [{ text, colorIndex }]
+
+      // Code secret
+      let enteredPin = '';
+      let isPinLocked = false;
+
+      // Enveloppe
+      let isEnvelopeOpen = false;
+
+      // Post-it & verrouillage séquentiel
+      let currentIndex = 0;
+      let maxUnlocked = loadMaxUnlocked();
+      let isWallOpen = false;
+      let isPopupOpen = false;
+      let isStudioOpen = false;
+      let gridFilter = 'all';
+      let favorites = loadFavorites();
+
+      // Détecteur doux anti-scroll trop rapide (sans bloquer une lecture rapide normale)
+      let forwardTapTimestamps = [];
+      let speedLockUntil = 0;
+      let speedMsgIndex = 0;
+
+      // Atelier "À ton tour"
+      let studioNotes = loadStudioNotes();
+      let selectedStudioColor = 0;
+      let editingStudioIndex = -1;
+
+      // Défi cadeau anti-triche (25s, 3 essais)
+      let giftState = loadGiftState();
+      let giftTimeUsed = loadGiftTimeUsed();
+      let challengeRunning = false;
+      let challengeStartTime = 0;
+      let challengeTimerInterval = null;
+      let enteredBirthday = '';
+      let wrongAttempts = 0;
+      let isBirthdayInputLocked = false;
+
+      // Raccourcis secrets de test
+      let lockTestTaps = [];
+      let giftTestTaps = [];
+      let toastTimeout = null;
+
+      /* ============================================================
+         4. RÉFÉRENCES DOM
+         ============================================================ */
+      const appToast = document.getElementById('app-toast');
+
+      const stageLock = document.getElementById('stage-lock');
+      const stageEnvelope = document.getElementById('stage-envelope');
+      const stageNotes = document.getElementById('stage-notes');
+      const stageGift = document.getElementById('stage-gift');
+
+      // Écran 1
+      const pinDots = document.querySelectorAll('#pin-dots .pin-dot');
+      const pinFeedback = document.getElementById('pin-feedback');
+      const pinKeypadBtns = document.querySelectorAll('.pin-keypad-btn');
+      const keypadClear = document.getElementById('keypad-clear');
+      const keypadBack = document.getElementById('keypad-back');
+
+      // Écran 2
+      const envelopeTitle = document.getElementById('envelope-title');
+      const envelopeSubtitle = document.getElementById('envelope-subtitle');
+      const envelopePeekTag = document.getElementById('envelope-peek-tag');
+      const waxSealText = document.getElementById('wax-seal-text');
+      const envelopeTrigger = document.getElementById('envelope-trigger');
+      const envelopePrompt = document.getElementById('envelope-prompt');
+      const envelopeBackNichita = document.getElementById('envelope-back-nichita');
+
+      // Écran 3
+      const progressPill = document.getElementById('progress-pill');
+      const noteCounter = document.getElementById('note-counter');
+      const progressFill = document.getElementById('progress-fill');
+      const wallBtn = document.getElementById('wall-btn');
+
+      const cardTouchArea = document.getElementById('card-touch-area');
+      const postitOuter = document.getElementById('postit-outer');
+      const postitCard = document.getElementById('postit-card');
+      const cardWashi = document.getElementById('card-washi');
+      const cardNumber = document.getElementById('card-number');
+      const cardSparkle = document.getElementById('card-sparkle');
+      const cardText = document.getElementById('card-text');
+      const cardFooterLeft = document.getElementById('card-footer-left');
+      const cardFooterRight = document.getElementById('card-footer-right');
+
+      const favBtn = document.getElementById('fav-btn');
+      const favHeartEmoji = document.getElementById('fav-heart-emoji');
+
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const finalActionsContainer = document.getElementById('final-actions-container');
+      const btnOpenGift = document.getElementById('btn-open-gift');
+      const btnReplay = document.getElementById('btn-replay');
+      const btnReopenEnvelope = document.getElementById('btn-reopen-envelope');
+      const btnHintYourTurn = document.getElementById('btn-hint-your-turn');
+      const returnModeFooter = document.getElementById('return-mode-footer');
+      const btnBackToNichita = document.getElementById('btn-back-to-nichita');
+
+      // Pop up À ton tour
+      const yourTurnPopup = document.getElementById('your-turn-popup');
+      const popupOpenStudioBtn = document.getElementById('popup-open-studio-btn');
+      const popupStay30Btn = document.getElementById('popup-stay-30-btn');
+
+      // Modale Mur
+      const wallModal = document.getElementById('wall-modal');
+      const wallModalTitle = document.getElementById('wall-modal-title');
+      const closeWallBtn = document.getElementById('close-wall-btn');
+      const wallOpenStudioBtn = document.getElementById('wall-open-studio-btn');
+      const wallFilterBar = document.getElementById('wall-filter-bar');
+      const filterAllBtn = document.getElementById('filter-all');
+      const filterFavsBtn = document.getElementById('filter-favs');
+      const wallAllCountSpan = document.getElementById('wall-all-count');
+      const favCountSpan = document.getElementById('fav-count');
+      const gridContainer = document.getElementById('grid-container');
+      const gridEmptyFavs = document.getElementById('grid-empty-favs');
+
+      // Modale Atelier
+      const studioModal = document.getElementById('studio-modal');
+      const closeStudioBtn = document.getElementById('close-studio-btn');
+      const studioComposerCard = document.getElementById('studio-composer-card');
+      const studioColorDots = document.querySelectorAll('.studio-color-dot');
+      const studioTextarea = document.getElementById('studio-textarea');
+      const studioAddBtn = document.getElementById('studio-add-btn');
+      const studioCancelEditBtn = document.getElementById('studio-cancel-edit-btn');
+      const studioCountBadge = document.getElementById('studio-count-badge');
+      const studioNotesList = document.getElementById('studio-notes-list');
+      const studioShareBox = document.getElementById('studio-share-box');
+      const studioCopySnapBtn = document.getElementById('studio-copy-snap-btn');
+      const studioCopyLinkBtn = document.getElementById('studio-copy-link-btn');
+      const studioFallbackBox = document.getElementById('studio-fallback-box');
+      const studioFallbackText = document.getElementById('studio-fallback-text');
+
+      // Écran 4 : Défi cadeau
+      const giftViewIntro = document.getElementById('gift-view-intro');
+      const giftViewActive = document.getElementById('gift-view-active');
+      const giftViewWon = document.getElementById('gift-view-won');
+      const giftViewCheated = document.getElementById('gift-view-cheated');
+      const giftViewFailed = document.getElementById('gift-view-failed');
+
+      const btnStartChallenge = document.getElementById('btn-start-challenge');
+      const attemptBadge = document.getElementById('attempt-badge');
+      const timerDisplay = document.getElementById('timer-display');
+      const timerBar = document.getElementById('timer-bar');
+      const bdaySlotsWrap = document.getElementById('bday-slots-wrap');
+      const bdaySlots = document.querySelectorAll('#bday-slots-wrap .bday-slot');
+      const bdayFeedback = document.getElementById('bday-feedback');
+      const bdayKeyBtns = document.querySelectorAll('.bday-key-btn');
+      const bdayClearBtn = document.getElementById('bday-clear-btn');
+      const bdayBackBtn = document.getElementById('bday-back-btn');
+      const wonSpeedBadge = document.getElementById('won-speed-badge');
+      const returnNotesBtns = document.querySelectorAll('.btn-return-notes');
+      const ownerGiftResetBtns = document.querySelectorAll('.owner-gift-reset');
+
+      /* ============================================================
+         5. UTILITAIRES : TOAST, VIBRATION, COPIE & LOCALSTORAGE
+         ============================================================ */
+      function showToast(message, durationMs = 3200) {
+        appToast.textContent = message;
+        appToast.style.opacity = '1';
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          appToast.style.opacity = '0';
+        }, durationMs);
+      }
+
+      function tryVibrate(pattern) {
+        try {
+          if (navigator && typeof navigator.vibrate === 'function') {
+            navigator.vibrate(pattern);
+          }
+        } catch (err) {
+          // Vibration non supportée
+        }
+      }
+
+      // Copie compatible Snapchat WebView et iFrame (avec zone de secours si bloquée)
+      function copyTextSafely(text) {
+        let copied = false;
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          ta.style.left = '-9999px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          copied = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (err) {
+          copied = false;
+        }
+
+        if (!copied && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).catch(() => {});
+          copied = true;
+        }
+        return copied;
+      }
+
+      function loadMaxUnlocked() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY_MAX_UNLOCKED);
+          const parsed = parseInt(raw, 10);
+          if (!isNaN(parsed) && parsed >= 1 && parsed <= NICHITA_NOTES.length) {
+            return parsed;
+          }
+        } catch (err) {}
+        return 1;
+      }
+
+      function saveMaxUnlocked(value) {
+        maxUnlocked = Math.max(1, Math.min(NICHITA_NOTES.length, value));
+        try {
+          window.localStorage.setItem(STORAGE_KEY_MAX_UNLOCKED, String(maxUnlocked));
+        } catch (err) {}
+      }
+
+      function loadFavorites() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY_FAVS);
+          if (!raw) return new Set();
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            return new Set(parsed.filter(n => typeof n === 'number' && n >= 0 && n < NICHITA_NOTES.length));
+          }
+        } catch (err) {}
+        return new Set();
+      }
+
+      function saveFavorites() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY_FAVS, JSON.stringify(Array.from(favorites)));
+        } catch (err) {}
+      }
+
+      function loadStudioNotes() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY_STUDIO_NOTES);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            return parsed
+              .filter(item => item && typeof item.text === 'string' && item.text.trim().length > 0)
+              .map(item => ({
+                text: item.text.trim(),
+                colorIndex: typeof item.colorIndex === 'number' && item.colorIndex >= 0 && item.colorIndex < PASTEL_THEMES.length ? item.colorIndex : 0
+              }));
+          }
+        } catch (err) {}
+        return [];
+      }
+
+      function saveStudioNotes() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY_STUDIO_NOTES, JSON.stringify(studioNotes));
+        } catch (err) {}
+      }
+
+      function loadGiftState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY_GIFT_STATE);
+          if (raw && ['in_progress', 'won', 'cheated', 'failed'].includes(raw)) {
+            return raw;
+          }
+        } catch (err) {}
+        return null;
+      }
+
+      function saveGiftState(nextState) {
+        giftState = nextState;
+        try {
+          if (nextState === null) {
+            window.localStorage.removeItem(STORAGE_KEY_GIFT_STATE);
+          } else {
+            window.localStorage.setItem(STORAGE_KEY_GIFT_STATE, nextState);
+          }
+        } catch (err) {}
+      }
+
+      function loadGiftTimeUsed() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY_GIFT_TIME);
+          const parsed = parseInt(raw, 10);
+          if (!isNaN(parsed) && parsed >= 1 && parsed <= 25) {
+            return parsed;
+          }
+        } catch (err) {}
+        return null;
+      }
+
+      function saveGiftTimeUsed(seconds) {
+        giftTimeUsed = seconds;
+        try {
+          if (seconds === null) {
+            window.localStorage.removeItem(STORAGE_KEY_GIFT_TIME);
+          } else {
+            window.localStorage.setItem(STORAGE_KEY_GIFT_TIME, String(seconds));
+          }
+        } catch (err) {}
+      }
+
+      // Protection anti-rechargement immédiate dès le chargement de la page
+      if (giftState === 'in_progress') {
+        saveGiftState('cheated');
+      }
+
+      /* ============================================================
+         6. MODE LIEN MAGIQUE (#retour=...) EN BASE64 UTF-8 SÛR
+         ============================================================ */
+      function encodeReturnPayload(items) {
+        const compact = items.map(item => [item.text, item.colorIndex]);
+        const json = JSON.stringify(compact);
+        let binary = '';
+        if (typeof TextEncoder !== 'undefined') {
+          const bytes = new TextEncoder().encode(json);
+          for (let i = 0; i < bytes.length; i++) {
+            binary += String.fromCharCode(bytes[i]);
+          }
+        } else {
+          binary = unescape(encodeURIComponent(json));
+        }
+        return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      function decodeReturnPayload(encoded) {
+        try {
+          let base64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+          while (base64.length % 4 !== 0) {
+            base64 += '=';
+          }
+          const binary = atob(base64);
+          let json = '';
+          if (typeof TextDecoder !== 'undefined') {
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) {
+              bytes[i] = binary.charCodeAt(i);
+            }
+            json = new TextDecoder().decode(bytes);
+          } else {
+            json = decodeURIComponent(escape(binary));
+          }
+          const parsed = JSON.parse(json);
+          if (!Array.isArray(parsed) || parsed.length === 0) return null;
+          const valid = parsed
+            .filter(entry => Array.isArray(entry) && typeof entry[0] === 'string' && entry[0].trim().length > 0)
+            .map(entry => ({
+              text: entry[0].trim(),
+              colorIndex: typeof entry[1] === 'number' && entry[1] >= 0 && entry[1] < PASTEL_THEMES.length ? entry[1] : 0
+            }));
+          return valid.length > 0 ? valid : null;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function checkHashForReturnMode() {
+        const hash = window.location.hash || '';
+        const match = hash.match(/^#retour=([A-Za-z0-9\-_]+)$/);
+        if (!match) return false;
+        const decoded = decodeReturnPayload(match[1]);
+        if (!decoded) return false;
+
+        isReturnMode = true;
+        returnNotes = decoded;
+        configureEnvelopeForCurrentMode();
+        resetEnvelopeState();
+        switchStage('envelope');
+        return true;
+      }
+
+      function exitReturnModeToNichita() {
+        isReturnMode = false;
+        returnNotes = [];
+        try {
+          if (window.history && typeof window.history.replaceState === 'function') {
+            window.history.replaceState(null, '', window.location.pathname + window.location.search);
+          } else {
+            window.location.hash = '';
+          }
+        } catch (err) {}
+        closeWallModal();
+        configureEnvelopeForCurrentMode();
+        resetEnvelopeState();
+        switchStage('lock');
+      }
+
+      function getActiveNotesList() {
+        return isReturnMode ? returnNotes : NICHITA_NOTES;
+      }
+
+      /* ============================================================
+         7. NAVIGATION ENTRE LES ÉTAPES
+         ============================================================ */
+      function switchStage(nextStage) {
+        currentStage = nextStage;
+        const stages = {
+          lock: stageLock,
+          envelope: stageEnvelope,
+          notes: stageNotes,
+          gift: stageGift
+        };
+        Object.keys(stages).forEach(key => {
+          const el = stages[key];
+          if (key === nextStage) {
+            el.classList.remove('stage-hidden');
+            el.classList.add('stage-active');
+          } else {
+            el.classList.remove('stage-active');
+            el.classList.add('stage-hidden');
+          }
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* ============================================================
+         8. ÉCRAN 1 : CODE SECRET (2810)
+         ============================================================ */
+      function updatePinDots(state = 'normal') {
+        pinDots.forEach((dot, idx) => {
+          dot.classList.remove('filled', 'error', 'success');
+          if (idx < enteredPin.length) {
+            dot.classList.add('filled');
+            if (state === 'error') dot.classList.add('error');
+            if (state === 'success') dot.classList.add('success');
+          }
+        });
+      }
+
+      function handlePinDigit(digit) {
+        if (isPinLocked || enteredPin.length >= 4) return;
+
+        pinFeedback.style.opacity = '0';
+        enteredPin += digit;
+        updatePinDots();
+
+        if (enteredPin.length === 4) {
+          if (enteredPin === SECRET_PIN) {
+            isPinLocked = true;
+            updatePinDots('success');
+            setTimeout(() => {
+              configureEnvelopeForCurrentMode();
+              resetEnvelopeState();
+              switchStage('envelope');
+              setTimeout(() => {
+                enteredPin = '';
+                updatePinDots();
+                isPinLocked = false;
+              }, 450);
+            }, 300);
+          } else {
+            isPinLocked = true;
+            updatePinDots('error');
+            pinFeedback.style.opacity = '1';
+            tryVibrate([45, 45, 45]);
+
+            const dotsContainer = document.getElementById('pin-dots');
+            dotsContainer.classList.remove('animate-shake');
+            void dotsContainer.offsetWidth;
+            dotsContainer.classList.add('animate-shake');
+
+            setTimeout(() => {
+              enteredPin = '';
+              updatePinDots();
+              isPinLocked = false;
+            }, 700);
+          }
+        }
+      }
+
+      function handlePinBackspace() {
+        if (isPinLocked || enteredPin.length === 0) return;
+        enteredPin = enteredPin.slice(0, -1);
+        updatePinDots();
+      }
+
+      function handlePinClear() {
+        if (isPinLocked) return;
+        enteredPin = '';
+        pinFeedback.style.opacity = '0';
+        updatePinDots();
+      }
+
+      pinKeypadBtns.forEach(btn => {
+        btn.addEventListener('click', () => handlePinDigit(btn.dataset.digit));
+      });
+      keypadBack.addEventListener('click', handlePinBackspace);
+      keypadClear.addEventListener('click', handlePinClear);
+
+      /* ============================================================
+         9. ÉCRAN 2 : ENVELOPPE 3D ANIMÉE
+         ============================================================ */
+      function configureEnvelopeForCurrentMode() {
+        if (isReturnMode) {
+          const count = returnNotes.length;
+          envelopeTitle.textContent = 'Pour Nichita 💌';
+          envelopeSubtitle.textContent = count === 1
+            ? '1 petit mot écrit rien que pour toi…'
+            : `${count} petits mots écrits rien que pour toi…`;
+          envelopePeekTag.textContent = 'Pour toi';
+          waxSealText.textContent = 'Pour toi';
+          waxSealText.setAttribute('font-size', '10.5');
+          envelopeBackNichita.classList.remove('hidden');
+        } else {
+          envelopeTitle.textContent = 'Du 28 octobre au 28 novembre';
+          envelopeSubtitle.textContent = '30 petits mots gardés pour toi…';
+          envelopePeekTag.textContent = '28 oct.';
+          waxSealText.textContent = '28.10';
+          waxSealText.setAttribute('font-size', '12.5');
+          envelopeBackNichita.classList.add('hidden');
+        }
+      }
+
+      function resetEnvelopeState() {
+        isEnvelopeOpen = false;
+        envelopeTrigger.classList.remove('is-open');
+        envelopePrompt.style.opacity = '1';
+      }
+
+      function openEnvelope() {
+        if (isEnvelopeOpen) return;
+        isEnvelopeOpen = true;
+        envelopeTrigger.classList.add('is-open');
+        envelopePrompt.style.opacity = '0';
+
+        setTimeout(() => {
+          closeWallModal();
+          forwardTapTimestamps = [];
+          speedLockUntil = 0;
+          updateWallButtonUI(false);
+          renderNote(0, 'fade', true);
+          switchStage('notes');
+        }, 1150);
+      }
+
+      envelopeTrigger.addEventListener('click', openEnvelope);
+      envelopeTrigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openEnvelope();
+        }
+      });
+
+      envelopeBackNichita.addEventListener('click', exitReturnModeToNichita);
+
+      /* ============================================================
+         10. ÉCRAN 3 : POST-IT, VERROUILLAGE & ANTI-SCROLL TROP RAPIDE
+         ============================================================ */
+      function formatNumber(index) {
+        return '#' + String(index + 1);
+      }
+
+      function getThemeForNote(index) {
+        if (isReturnMode) {
+          const item = returnNotes[index];
+          return PASTEL_THEMES[(item ? item.colorIndex : 0) % PASTEL_THEMES.length];
+        }
+        if (index === NICHITA_NOTES.length - 1) return THEME_FINAL;
+        return PASTEL_THEMES[index % PASTEL_THEMES.length];
+      }
+
+      // Bouton Tout voir toujours parfaitement contrasté et lisible (jamais gris pâle)
+      function updateWallButtonUI(justUnlocked = false) {
+        if (isReturnMode) {
+          wallBtn.textContent = '✨ Tout voir';
+          wallBtn.className = 'inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold rounded-xl px-3.5 py-2 border-2 border-[#0284c7] bg-[#e0f2fe] text-[#1a2433] shadow-sm transition active:scale-95';
+          wallBtn.setAttribute('aria-label', 'Voir tous les petits mots');
+          return;
+        }
+
+        const isUnlocked = maxUnlocked >= NICHITA_NOTES.length;
+
+        if (isUnlocked) {
+          wallBtn.textContent = '✨ Tout voir';
+          wallBtn.className = 'inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold rounded-xl px-3.5 py-2 border-2 border-[#0284c7] bg-gradient-to-r from-[#dceeff] to-[#fff5cc] text-[#1a2433] shadow-sm transition active:scale-95';
+          wallBtn.setAttribute('aria-label', 'Ouvrir le mur des 30 mots');
+
+          if (justUnlocked) {
+            wallBtn.classList.remove('animate-unlock-pop');
+            void wallBtn.offsetWidth;
+            wallBtn.classList.add('animate-unlock-pop');
+          }
+        } else {
+          wallBtn.textContent = '🔒 Tout voir';
+          wallBtn.className = 'inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold rounded-xl px-3.5 py-2 border-2 border-[#94a3b8] bg-[#eef4fb] text-[#1e293b] shadow-sm transition active:scale-95';
+          wallBtn.setAttribute('aria-label', 'Mur verrouillé tant que les 30 post-it ne sont pas lus');
+        }
+      }
+
+      function updateFavButtonUI(animate = false) {
+        if (isReturnMode) {
+          favBtn.classList.add('hidden');
+          return;
+        }
+        favBtn.classList.remove('hidden');
+
+        const isFav = favorites.has(currentIndex);
+        favBtn.setAttribute('aria-pressed', String(isFav));
+        favBtn.setAttribute('aria-label', isFav ? 'Retirer des favoris' : 'Ajouter aux favoris');
+        favHeartEmoji.textContent = isFav ? '❤️' : '🤍';
+
+        if (animate) {
+          favHeartEmoji.classList.remove('animate-heart-pop');
+          void favHeartEmoji.offsetWidth;
+          favHeartEmoji.classList.add('animate-heart-pop');
+        }
+
+        favCountSpan.textContent = String(favorites.size);
+      }
+
+      function renderNote(index, direction = 'fade', suppressUnlockToast = false) {
+        const list = getActiveNotesList();
+        const total = list.length;
+        const safeIndex = Math.max(0, Math.min(total - 1, index));
+        const wasLockedBefore = !isReturnMode && maxUnlocked < NICHITA_NOTES.length;
+
+        currentIndex = safeIndex;
+
+        if (!isReturnMode && currentIndex + 1 > maxUnlocked) {
+          saveMaxUnlocked(currentIndex + 1);
+        }
+
+        const isNowUnlocked = !isReturnMode && maxUnlocked >= NICHITA_NOTES.length;
+        if (wasLockedBefore && isNowUnlocked) {
+          updateWallButtonUI(true);
+          if (!suppressUnlockToast) {
+            showToast('Mur complet débloqué ✨ Tu peux maintenant tout relire !', 3400);
+          }
+        } else {
+          updateWallButtonUI(false);
+        }
+
+        const isLast = currentIndex === total - 1;
+        const theme = getThemeForNote(currentIndex);
+        const rot = (!isReturnMode && isLast) ? 0 : ROTATIONS[currentIndex % ROTATIONS.length];
+        const noteText = isReturnMode ? returnNotes[currentIndex].text : NICHITA_NOTES[currentIndex];
+
+        noteCounter.textContent = `${currentIndex + 1} / ${total}`;
+        const pct = ((currentIndex + 1) / total) * 100;
+        progressFill.style.width = `${pct.toFixed(2)}%`;
+
+        cardNumber.textContent = formatNumber(currentIndex);
+        cardNumber.style.color = theme.num;
+        cardText.textContent = noteText;
+        cardWashi.style.backgroundColor = theme.washi;
+
+        if (!isReturnMode && isLast) {
+          postitOuter.classList.add('note-30-wrap');
+          postitCard.style.background = theme.bg;
+          postitCard.style.borderColor = 'transparent';
+          cardSparkle.classList.remove('hidden');
+          cardFooterLeft.textContent = 'Avec tout mon cœur ❤️';
+          cardFooterRight.textContent = '28.10, 28.11';
+          finalActionsContainer.classList.remove('hidden');
+          returnModeFooter.classList.add('hidden');
+          triggerCelebrationShower(46, false);
+        } else if (isReturnMode) {
+          postitOuter.classList.remove('note-30-wrap');
+          postitCard.style.background = theme.bg;
+          postitCard.style.borderColor = theme.border;
+          cardSparkle.classList.toggle('hidden', !isLast);
+          cardFooterLeft.textContent = 'Écrit pour Nichita 💌';
+          cardFooterRight.textContent = 'Réponse ✨';
+          finalActionsContainer.classList.add('hidden');
+          returnModeFooter.classList.remove('hidden');
+          if (isLast) triggerCelebrationShower(34, false);
+        } else {
+          postitOuter.classList.remove('note-30-wrap');
+          postitCard.style.background = theme.bg;
+          postitCard.style.borderColor = theme.border;
+          cardSparkle.classList.add('hidden');
+          cardFooterLeft.textContent = currentIndex === 0 ? 'Le tout début ✨' : 'Un mois déjà';
+          cardFooterRight.textContent = '28.10, 28.11';
+          finalActionsContainer.classList.add('hidden');
+          returnModeFooter.classList.add('hidden');
+        }
+
+        postitCard.style.setProperty('--card-rot', `${rot}deg`);
+        postitCard.style.transform = `rotate(${rot}deg)`;
+        postitCard.classList.remove('anim-next', 'anim-prev', 'anim-fade');
+        void postitCard.offsetWidth;
+        if (direction === 'next') postitCard.classList.add('anim-next');
+        else if (direction === 'prev') postitCard.classList.add('anim-prev');
+        else postitCard.classList.add('anim-fade');
+
+        btnPrev.disabled = currentIndex === 0;
+        btnNext.disabled = isLast;
+
+        updateFavButtonUI(false);
+      }
+
+      // Vérifie si l'utilisateur rushe 3 passages Suivant en moins de 2.2s
+      function checkTooFastScroll() {
+        if (isReturnMode) return false;
+        const now = Date.now();
+
+        if (now < speedLockUntil) {
+          return true;
+        }
+
+        forwardTapTimestamps = forwardTapTimestamps.filter(ts => now - ts <= 2200);
+
+        if (forwardTapTimestamps.length >= 2) {
+          speedLockUntil = now + 1400;
+          forwardTapTimestamps = [];
+          const msg = SPEED_MESSAGES[speedMsgIndex % SPEED_MESSAGES.length];
+          speedMsgIndex += 1;
+
+          tryVibrate(35);
+          postitCard.classList.remove('animate-shake');
+          void postitCard.offsetWidth;
+          postitCard.classList.add('animate-shake');
+          showToast(msg, 3400);
+          return true;
+        }
+
+        forwardTapTimestamps.push(now);
+        return false;
+      }
+
+      function goNext() {
+        const total = getActiveNotesList().length;
+        if (currentIndex < total - 1) {
+          if (checkTooFastScroll()) return;
+          renderNote(currentIndex + 1, 'next');
+        } else if (!isReturnMode && currentIndex === NICHITA_NOTES.length - 1) {
+          openYourTurnPopup();
+        }
+      }
+
+      function goPrev() {
+        // Revenir en arrière ne déclenche jamais le détecteur anti-scroll rapide
+        forwardTapTimestamps = [];
+        if (currentIndex > 0) {
+          renderNote(currentIndex - 1, 'prev');
+        }
+      }
+
+      btnNext.addEventListener('click', goNext);
+      btnPrev.addEventListener('click', goPrev);
+
+      btnReplay.addEventListener('click', () => {
+        forwardTapTimestamps = [];
+        speedLockUntil = 0;
+        renderNote(0, 'fade', true);
+      });
+
+      btnReopenEnvelope.addEventListener('click', () => {
+        configureEnvelopeForCurrentMode();
+        resetEnvelopeState();
+        switchStage('envelope');
+      });
+
+      btnHintYourTurn.addEventListener('click', openYourTurnPopup);
+      btnOpenGift.addEventListener('click', openGiftStage);
+      btnBackToNichita.addEventListener('click', exitReturnModeToNichita);
+
+      favBtn.addEventListener('click', () => {
+        if (isReturnMode) return;
+        if (favorites.has(currentIndex)) {
+          favorites.delete(currentIndex);
+        } else {
+          favorites.add(currentIndex);
+        }
+        saveFavorites();
+        updateFavButtonUI(true);
+      });
+
+      // Clic sur le bouton Tout voir
+      wallBtn.addEventListener('click', () => {
+        if (!isReturnMode && maxUnlocked < NICHITA_NOTES.length) {
+          tryVibrate([35, 35]);
+          wallBtn.classList.remove('animate-shake');
+          void wallBtn.offsetWidth;
+          wallBtn.classList.add('animate-shake');
+          showToast("Pas si vite l'espionne 👀😹 Lis d'abord les 30 mots un par un pour débloquer le mur !", 3500);
+          return;
+        }
+        openWallModal();
+      });
+
+      // Raccourci test secret : 5 clics rapides (< 2s) sur la pilule "1 / 30"
+      progressPill.addEventListener('click', () => {
+        if (isReturnMode) return;
+        const now = Date.now();
+        lockTestTaps = lockTestTaps.filter(ts => now - ts < 2000);
+        lockTestTaps.push(now);
+
+        if (lockTestTaps.length >= 5) {
+          lockTestTaps = [];
+          forwardTapTimestamps = [];
+          speedLockUntil = 0;
+
+          if (maxUnlocked < NICHITA_NOTES.length) {
+            saveMaxUnlocked(NICHITA_NOTES.length);
+            updateWallButtonUI(true);
+            renderNote(NICHITA_NOTES.length - 1, 'fade', true);
+            showToast('Mode test : 30/30 débloqué', 2600);
+          } else {
+            closeWallModal();
+            saveMaxUnlocked(1);
+            updateWallButtonUI(false);
+            renderNote(0, 'fade', true);
+            showToast('Mode test : verrouillé à 1/30', 2600);
+          }
+        }
+      });
+
+      /* ============================================================
+         11. POP UP TAQUINE « À TON TOUR » (SWIPE APRÈS LE #30)
+         ============================================================ */
+      function openYourTurnPopup() {
+        isPopupOpen = true;
+        yourTurnPopup.classList.remove('popup-backdrop-hidden');
+        yourTurnPopup.classList.add('popup-backdrop-visible');
+      }
+
+      function closeYourTurnPopup() {
+        isPopupOpen = false;
+        yourTurnPopup.classList.remove('popup-backdrop-visible');
+        yourTurnPopup.classList.add('popup-backdrop-hidden');
+      }
+
+      popupStay30Btn.addEventListener('click', closeYourTurnPopup);
+      popupOpenStudioBtn.addEventListener('click', () => {
+        closeYourTurnPopup();
+        openStudioModal();
+      });
+      yourTurnPopup.addEventListener('click', (e) => {
+        if (e.target === yourTurnPopup) closeYourTurnPopup();
+      });
+
+      /* ============================================================
+         12. VUE « TOUT VOIR » (MUR OPAQUE HAUTE LISIBILITÉ)
+         ============================================================ */
+      function updateWallFilterTabsUI() {
+        if (gridFilter === 'all') {
+          filterAllBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#1e293b] text-white border-2 border-[#1e293b] shadow-sm transition active:scale-95';
+          filterFavsBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#1e293b] border-2 border-[#cbd5e1] shadow-sm transition active:scale-95';
+        } else {
+          filterFavsBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#1e293b] text-white border-2 border-[#1e293b] shadow-sm transition active:scale-95';
+          filterAllBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#1e293b] border-2 border-[#cbd5e1] shadow-sm transition active:scale-95';
+        }
+      }
+
+      function renderWallGrid() {
+        gridContainer.innerHTML = '';
+        const list = getActiveNotesList();
+        wallAllCountSpan.textContent = String(list.length);
+        favCountSpan.textContent = String(favorites.size);
+        updateWallFilterTabsUI();
+
+        if (isReturnMode) {
+          wallModalTitle.textContent = 'Ses petits mots 💌';
+          wallOpenStudioBtn.classList.add('hidden');
+          wallFilterBar.classList.add('hidden');
+        } else {
+          wallModalTitle.textContent = 'Mur des 30 mots ✨';
+          wallOpenStudioBtn.classList.remove('hidden');
+          wallFilterBar.classList.remove('hidden');
+        }
+
+        const indices = list.map((_, i) => i).filter(i => {
+          if (isReturnMode) return true;
+          return gridFilter === 'all' ? true : favorites.has(i);
+        });
+
+        if (indices.length === 0) {
+          gridEmptyFavs.classList.remove('hidden');
+          return;
+        }
+        gridEmptyFavs.classList.add('hidden');
+
+        indices.forEach(idx => {
+          const isLastNormal = !isReturnMode && idx === NICHITA_NOTES.length - 1;
+          const theme = getThemeForNote(idx);
+          const isFav = !isReturnMode && favorites.has(idx);
+          const textValue = isReturnMode ? returnNotes[idx].text : NICHITA_NOTES[idx];
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'relative text-left rounded-2xl p-4 pt-5 border-2 shadow-sm hover:shadow-md active:scale-[0.98] transition-all duration-200 flex flex-col justify-between';
+          btn.style.background = theme.bg;
+          btn.style.borderColor = isLastNormal ? '#f59e0b' : theme.border;
+          btn.style.opacity = '1';
+          if (isLastNormal) {
+            btn.style.boxShadow = '0 8px 20px rgba(245, 158, 11, 0.25), 0 0 0 2px rgba(56, 189, 248, 0.45)';
+          }
+
+          const tape = document.createElement('span');
+          tape.className = 'washi-tape-mini';
+          tape.style.backgroundColor = theme.washi;
+          btn.appendChild(tape);
+
+          const head = document.createElement('div');
+          head.className = 'flex items-center justify-between mb-2';
+
+          const numEl = document.createElement('span');
+          numEl.className = 'font-hand text-2xl font-bold leading-none';
+          numEl.style.color = '#1e293b';
+          numEl.textContent = formatNumber(idx);
+          head.appendChild(numEl);
+
+          if (isFav) {
+            const heart = document.createElement('span');
+            heart.className = 'text-base leading-none';
+            heart.textContent = '❤️';
+            head.appendChild(heart);
+          }
+          btn.appendChild(head);
+
+          // Texte complet en encre foncée nette (#1a2433, opacity: 1, 0.92rem, line-height 1.5)
+          const fullText = document.createElement('p');
+          fullText.style.color = '#1a2433';
+          fullText.style.opacity = '1';
+          fullText.style.fontSize = '0.92rem';
+          fullText.style.lineHeight = '1.5';
+          fullText.className = 'font-semibold whitespace-pre-line';
+          fullText.textContent = textValue;
+          btn.appendChild(fullText);
+
+          btn.addEventListener('click', () => {
+            closeWallModal();
+            renderNote(idx, 'fade', true);
+          });
+
+          gridContainer.appendChild(btn);
+        });
+      }
+
+      function openWallModal() {
+        if (!isReturnMode && maxUnlocked < NICHITA_NOTES.length) return;
+        isWallOpen = true;
+        renderWallGrid();
+        wallModal.classList.remove('modal-hidden');
+        wallModal.classList.add('modal-visible');
+      }
+
+      function closeWallModal() {
+        isWallOpen = false;
+        wallModal.classList.remove('modal-visible');
+        wallModal.classList.add('modal-hidden');
+      }
+
+      closeWallBtn.addEventListener('click', closeWallModal);
+
+      wallOpenStudioBtn.addEventListener('click', () => {
+        closeWallModal();
+        openStudioModal();
+      });
+
+      filterAllBtn.addEventListener('click', () => {
+        gridFilter = 'all';
+        renderWallGrid();
+      });
+
+      filterFavsBtn.addEventListener('click', () => {
+        gridFilter = 'favs';
+        renderWallGrid();
+      });
+
+      /* ============================================================
+         13. ÉCRAN 5 : ATELIER INTERACTIF « À TON TOUR ✍️ »
+         ============================================================ */
+      function updateStudioColorUI() {
+        const theme = PASTEL_THEMES[selectedStudioColor];
+        studioComposerCard.style.backgroundColor = theme.bg;
+        studioComposerCard.style.borderColor = theme.border;
+
+        studioColorDots.forEach((dot, idx) => {
+          if (idx === selectedStudioColor) {
+            dot.style.transform = 'scale(1.22)';
+            dot.style.boxShadow = '0 0 0 2px #ffffff, 0 0 0 4px #1e293b';
+          } else {
+            dot.style.transform = 'scale(1)';
+            dot.style.boxShadow = '';
+          }
+        });
+      }
+
+      function resetStudioEditMode() {
+        editingStudioIndex = -1;
+        studioTextarea.value = '';
+        studioAddBtn.textContent = '➕ Ajouter ce post-it';
+        studioCancelEditBtn.classList.add('hidden');
+      }
+
+      function renderStudioList() {
+        studioNotesList.innerHTML = '';
+        const count = studioNotes.length;
+        studioCountBadge.textContent = count <= 1 ? `${count} mot prêt` : `${count} mots prêts`;
+
+        if (count === 0) {
+          studioShareBox.classList.add('hidden');
+          studioFallbackBox.classList.add('hidden');
+          const empty = document.createElement('div');
+          empty.className = 'text-center py-6 px-4 rounded-2xl bg-white border-2 border-[#cbd5e1] text-xs sm:text-sm font-semibold text-[#1e293b]';
+          empty.textContent = 'Tes petits mots apparaîtront ici dès que tu en ajoutes un ✨';
+          studioNotesList.appendChild(empty);
+          return;
+        }
+
+        studioShareBox.classList.remove('hidden');
+
+        studioNotes.forEach((item, idx) => {
+          const theme = PASTEL_THEMES[item.colorIndex % PASTEL_THEMES.length];
+          const card = document.createElement('div');
+          card.className = 'rounded-2xl border-2 p-4 shadow-sm flex items-start justify-between gap-3';
+          card.style.backgroundColor = theme.bg;
+          card.style.borderColor = theme.border;
+
+          const body = document.createElement('div');
+          body.className = 'flex-1 min-w-0';
+
+          const badge = document.createElement('span');
+          badge.className = 'font-hand text-2xl font-bold leading-none block mb-1 text-[#1a2433]';
+          badge.textContent = `#${idx + 1}`;
+          body.appendChild(badge);
+
+          const p = document.createElement('p');
+          p.className = 'text-sm font-semibold text-[#1a2433] leading-relaxed break-words whitespace-pre-line';
+          p.textContent = item.text;
+          body.appendChild(p);
+
+          const actions = document.createElement('div');
+          actions.className = 'flex flex-col gap-1.5 shrink-0';
+
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.setAttribute('aria-label', `Modifier le mot ${idx + 1}`);
+          editBtn.className = 'w-9 h-9 rounded-xl bg-white border border-[#cbd5e1] text-[#1a2433] font-bold text-sm flex items-center justify-center active:scale-90 transition shadow-sm';
+          editBtn.textContent = '✏️';
+          editBtn.addEventListener('click', () => {
+            editingStudioIndex = idx;
+            studioTextarea.value = item.text;
+            selectedStudioColor = item.colorIndex;
+            updateStudioColorUI();
+            studioAddBtn.textContent = '💾 Enregistrer la modification';
+            studioCancelEditBtn.classList.remove('hidden');
+            studioTextarea.focus();
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.setAttribute('aria-label', `Supprimer le mot ${idx + 1}`);
+          delBtn.className = 'w-9 h-9 rounded-xl bg-white border border-[#fda4af] text-[#be123c] font-bold text-base leading-none flex items-center justify-center active:scale-90 transition shadow-sm';
+          delBtn.textContent = '✕';
+          delBtn.addEventListener('click', () => {
+            if (editingStudioIndex === idx) {
+              resetStudioEditMode();
+            } else if (editingStudioIndex > idx) {
+              editingStudioIndex -= 1;
+            }
+            studioNotes.splice(idx, 1);
+            saveStudioNotes();
+            renderStudioList();
+          });
+
+          actions.appendChild(editBtn);
+          actions.appendChild(delBtn);
+
+          card.appendChild(body);
+          card.appendChild(actions);
+          studioNotesList.appendChild(card);
+        });
+      }
+
+      function openStudioModal() {
+        isStudioOpen = true;
+        studioFallbackBox.classList.add('hidden');
+        updateStudioColorUI();
+        renderStudioList();
+        studioModal.classList.remove('modal-hidden');
+        studioModal.classList.add('modal-visible');
+      }
+
+      function closeStudioModal() {
+        isStudioOpen = false;
+        resetStudioEditMode();
+        studioModal.classList.remove('modal-visible');
+        studioModal.classList.add('modal-hidden');
+      }
+
+      closeStudioBtn.addEventListener('click', closeStudioModal);
+      studioCancelEditBtn.addEventListener('click', resetStudioEditMode);
+
+      studioColorDots.forEach(dot => {
+        dot.addEventListener('click', () => {
+          selectedStudioColor = parseInt(dot.dataset.colorIdx, 10) || 0;
+          updateStudioColorUI();
+        });
+      });
+
+      studioAddBtn.addEventListener('click', () => {
+        const text = studioTextarea.value.trim();
+        if (!text) {
+          showToast('Écris un petit mot avant de valider 😊', 2500);
+          studioTextarea.focus();
+          return;
+        }
+
+        if (editingStudioIndex >= 0 && editingStudioIndex < studioNotes.length) {
+          studioNotes[editingStudioIndex] = {
+            text: text,
+            colorIndex: selectedStudioColor
+          };
+          saveStudioNotes();
+          resetStudioEditMode();
+          renderStudioList();
+          showToast('Petit mot modifié ✨', 2200);
+        } else {
+          studioNotes.push({
+            text: text,
+            colorIndex: selectedStudioColor
+          });
+          saveStudioNotes();
+          studioTextarea.value = '';
+          selectedStudioColor = (selectedStudioColor + 1) % PASTEL_THEMES.length;
+          updateStudioColorUI();
+          renderStudioList();
+        }
+      });
+
+      studioCopySnapBtn.addEventListener('click', () => {
+        if (studioNotes.length === 0) return;
+        const lines = ['💌 Mes petits mots pour toi Nichita :', ''];
+        studioNotes.forEach((item, idx) => {
+          lines.push(`${idx + 1}. ${item.text}`);
+        });
+        const formatted = lines.join('\n');
+        const ok = copyTextSafely(formatted);
+        if (ok) {
+          studioFallbackBox.classList.add('hidden');
+          showToast('Copié ! Tu peux coller le message sur Snap 💌', 3200);
+        } else {
+          studioFallbackText.value = formatted;
+          studioFallbackBox.classList.remove('hidden');
+          showToast('Copie manuelle affichée juste en dessous 📋', 3200);
+        }
+      });
+
+      studioCopyLinkBtn.addEventListener('click', () => {
+        if (studioNotes.length === 0) return;
+        try {
+          const encoded = encodeReturnPayload(studioNotes);
+          const baseUrl = window.location.href.split('#')[0];
+          const magicUrl = `${baseUrl}#retour=${encoded}`;
+          const ok = copyTextSafely(magicUrl);
+          if (ok) {
+            studioFallbackBox.classList.add('hidden');
+            showToast('Lien magique copié ! Envoie le à Nichita sur Snap ✨', 3400);
+          } else {
+            studioFallbackText.value = magicUrl;
+            studioFallbackBox.classList.remove('hidden');
+            showToast('Lien prêt juste en dessous pour copier 🔗', 3400);
+          }
+        } catch (err) {
+          showToast('Impossible de créer le lien, utilise Copier en message pour Snap 💌', 3200);
+        }
+      });
+
+      /* ============================================================
+         14. ÉCRAN 4 : DÉFI CADEAU ANTI TRICHE (25s, 3 ESSAIS)
+         ============================================================ */
+      function showGiftSubView(viewName) {
+        const map = {
+          intro: giftViewIntro,
+          in_progress: giftViewActive,
+          won: giftViewWon,
+          cheated: giftViewCheated,
+          failed: giftViewFailed
+        };
+        Object.keys(map).forEach(key => {
+          const el = map[key];
+          if (key === viewName) {
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+          } else {
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+          }
+        });
+
+        if (viewName === 'won') {
+          const secs = giftTimeUsed || 1;
+          const unit = secs === 1 ? 'seconde' : 'secondes';
+          wonSpeedBadge.textContent = `Trouvé en ${secs} ${unit} ! 🔥`;
+          triggerCelebrationShower(95, true);
+        }
+      }
+
+      function openGiftStage() {
+        closeWallModal();
+        closeYourTurnPopup();
+        giftState = loadGiftState();
+        giftTimeUsed = loadGiftTimeUsed();
+
+        if (giftState === 'in_progress' && !challengeRunning) {
+          saveGiftState('cheated');
+        }
+
+        const viewToShow = giftState === null ? 'intro' : giftState;
+        showGiftSubView(viewToShow);
+        switchStage('gift');
+      }
+
+      function stopChallengeTimer() {
+        challengeRunning = false;
+        if (challengeTimerInterval) {
+          clearInterval(challengeTimerInterval);
+          challengeTimerInterval = null;
+        }
+      }
+
+      function updateAttemptBadgeUI() {
+        const remaining = MAX_CHALLENGE_ATTEMPTS - wrongAttempts;
+        if (remaining <= 1) {
+          attemptBadge.textContent = 'Dernier essai !';
+          attemptBadge.className = 'px-3.5 py-1.5 rounded-full bg-[#ffe4e6] border border-[#e11d48] text-xs font-bold text-[#9f1239]';
+        } else {
+          attemptBadge.textContent = `${remaining} essais`;
+          attemptBadge.className = 'px-3.5 py-1.5 rounded-full bg-[#e0f2fe] border border-[#0284c7] text-xs font-bold text-[#1a2433]';
+        }
+      }
+
+      function updateBirthdaySlots(errorState = false) {
+        bdaySlots.forEach((slot, idx) => {
+          slot.classList.remove('slot-active', 'slot-filled', 'slot-error');
+          if (idx < enteredBirthday.length) {
+            slot.textContent = enteredBirthday[idx];
+            slot.classList.add(errorState ? 'slot-error' : 'slot-filled');
+          } else {
+            slot.textContent = SLOT_PLACEHOLDERS[idx];
+            if (errorState) {
+              slot.classList.add('slot-error');
+            } else if (idx === enteredBirthday.length && challengeRunning) {
+              slot.classList.add('slot-active');
+            }
+          }
+        });
+      }
+
+      function updateTimerUI(remainingMs) {
+        const wholeSeconds = Math.max(0, Math.ceil(remainingMs / 1000));
+        timerDisplay.textContent = `${wholeSeconds}s`;
+
+        const pct = Math.max(0, Math.min(100, (remainingMs / CHALLENGE_DURATION_MS) * 100));
+        timerBar.style.width = `${pct.toFixed(1)}%`;
+
+        if (remainingMs <= 5000) {
+          timerDisplay.classList.add('timer-urgent');
+          timerBar.classList.add('timer-bar-urgent');
+          timerBar.classList.remove('from-[#0284c7]', 'via-[#38bdf8]', 'to-[#f59e0b]');
+          timerBar.classList.add('from-[#dc2626]', 'to-[#f43f5e]');
+        }
+      }
+
+      function startBirthdayChallenge() {
+        if (challengeRunning) return;
+
+        // Sauvegarde immédiate pour bloquer toute tentative par rechargement
+        saveGiftState('in_progress');
+        enteredBirthday = '';
+        wrongAttempts = 0;
+        isBirthdayInputLocked = false;
+        bdayFeedback.style.opacity = '0';
+        updateAttemptBadgeUI();
+
+        timerDisplay.classList.remove('timer-urgent');
+        timerBar.classList.remove('timer-bar-urgent', 'from-[#dc2626]', 'to-[#f43f5e]');
+        timerBar.classList.add('from-[#0284c7]', 'via-[#38bdf8]', 'to-[#f59e0b]');
+
+        challengeRunning = true;
+        challengeStartTime = performance.now();
+        showGiftSubView('in_progress');
+        updateBirthdaySlots(false);
+        updateTimerUI(CHALLENGE_DURATION_MS);
+
+        challengeTimerInterval = setInterval(() => {
+          if (!challengeRunning) return;
+          const elapsed = performance.now() - challengeStartTime;
+          const remaining = Math.max(0, CHALLENGE_DURATION_MS - elapsed);
+          updateTimerUI(remaining);
+
+          if (remaining <= 0) {
+            endChallengeFailed();
+          }
+        }, 50);
+      }
+
+      function endChallengeWon() {
+        const elapsedMs = performance.now() - challengeStartTime;
+        const secondsUsed = Math.max(1, Math.min(25, Math.round(elapsedMs / 1000)));
+        stopChallengeTimer();
+        saveGiftTimeUsed(secondsUsed);
+        saveGiftState('won');
+        tryVibrate([40, 60, 80]);
+        showGiftSubView('won');
+      }
+
+      function endChallengeCheated() {
+        if (!challengeRunning && giftState !== 'in_progress') return;
+        stopChallengeTimer();
+        saveGiftState('cheated');
+        if (currentStage === 'gift') {
+          showGiftSubView('cheated');
+        }
+      }
+
+      function endChallengeFailed() {
+        stopChallengeTimer();
+        saveGiftState('failed');
+        tryVibrate([85, 50, 85]);
+        showGiftSubView('failed');
+      }
+
+      function handleBirthdayDigit(digit) {
+        if (!challengeRunning || isBirthdayInputLocked || enteredBirthday.length >= 8) return;
+
+        bdayFeedback.style.opacity = '0';
+        enteredBirthday += digit;
+        updateBirthdaySlots(false);
+
+        if (enteredBirthday.length === 8) {
+          if (enteredBirthday === BIRTHDAY_ANSWER) {
+            isBirthdayInputLocked = true;
+            setTimeout(() => {
+              if (challengeRunning) {
+                endChallengeWon();
+              }
+            }, 130);
+          } else {
+            wrongAttempts += 1;
+            isBirthdayInputLocked = true;
+            updateBirthdaySlots(true);
+            tryVibrate([60, 40, 60]);
+
+            bdaySlotsWrap.classList.remove('animate-shake');
+            void bdaySlotsWrap.offsetWidth;
+            bdaySlotsWrap.classList.add('animate-shake');
+
+            const remaining = MAX_CHALLENGE_ATTEMPTS - wrongAttempts;
+
+            if (remaining <= 0) {
+              setTimeout(() => {
+                if (challengeRunning) {
+                  endChallengeFailed();
+                }
+              }, 360);
+            } else {
+              updateAttemptBadgeUI();
+              bdayFeedback.textContent = remaining === 1
+                ? 'Raté 😅 Il te reste 1 essai !'
+                : `Raté 😅 Il te reste ${remaining} essais !`;
+              bdayFeedback.style.opacity = '1';
+
+              setTimeout(() => {
+                if (!challengeRunning) return;
+                enteredBirthday = '';
+                isBirthdayInputLocked = false;
+                updateBirthdaySlots(false);
+              }, 380);
+            }
+          }
+        }
+      }
+
+      function handleBirthdayBackspace() {
+        if (!challengeRunning || isBirthdayInputLocked || enteredBirthday.length === 0) return;
+        enteredBirthday = enteredBirthday.slice(0, -1);
+        updateBirthdaySlots(false);
+      }
+
+      function handleBirthdayClear() {
+        if (!challengeRunning || isBirthdayInputLocked) return;
+        enteredBirthday = '';
+        updateBirthdaySlots(false);
+      }
+
+      btnStartChallenge.addEventListener('click', startBirthdayChallenge);
+
+      bdayKeyBtns.forEach(btn => {
+        btn.addEventListener('click', () => handleBirthdayDigit(btn.dataset.bdayDigit));
+      });
+      bdayBackBtn.addEventListener('click', handleBirthdayBackspace);
+      bdayClearBtn.addEventListener('click', handleBirthdayClear);
+
+      returnNotesBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          renderNote(NICHITA_NOTES.length - 1, 'fade', true);
+          switchStage('notes');
+        });
+      });
+
+      // Écouteurs anti-triche stricts pendant que le chrono tourne
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && challengeRunning) {
+          endChallengeCheated();
+        }
+      });
+
+      window.addEventListener('blur', () => {
+        if (challengeRunning) {
+          endChallengeCheated();
+        }
+      });
+
+      window.addEventListener('pagehide', () => {
+        if (challengeRunning) {
+          endChallengeCheated();
+        }
+      });
+
+      // Raccourci test secret : 5 taps rapides (< 2s) sur le gros emoji en haut du défi cadeau
+      ownerGiftResetBtns.forEach(badge => {
+        badge.addEventListener('click', () => {
+          const now = Date.now();
+          giftTestTaps = giftTestTaps.filter(ts => now - ts < 2000);
+          giftTestTaps.push(now);
+
+          if (giftTestTaps.length >= 5) {
+            giftTestTaps = [];
+            stopChallengeTimer();
+            enteredBirthday = '';
+            wrongAttempts = 0;
+            isBirthdayInputLocked = false;
+            saveGiftState(null);
+            saveGiftTimeUsed(null);
+            showGiftSubView('intro');
+            showToast('Mode test réinitialisé', 2400);
+          }
+        });
+      });
+
+      /* ============================================================
+         15. SWIPE TACTILE AU DOIGT & CLAVIER PHYSIQUE
+         ============================================================ */
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let touchDeltaX = 0;
+      let isSwiping = false;
+
+      cardTouchArea.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1 || isWallOpen || isPopupOpen || isStudioOpen) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        touchDeltaX = 0;
+        isSwiping = true;
+        postitCard.style.transition = 'none';
+      }, { passive: true });
+
+      cardTouchArea.addEventListener('touchmove', (e) => {
+        if (!isSwiping || e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - touchStartX;
+        const dy = e.touches[0].clientY - touchStartY;
+
+        if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 8) {
+          touchDeltaX = dx;
+          const clamped = Math.max(-92, Math.min(92, dx * 0.46));
+          const rot = parseFloat(postitCard.style.getPropertyValue('--card-rot')) || 0;
+          postitCard.style.transform = `translateX(${clamped}px) rotate(${rot + clamped * 0.04}deg)`;
+        }
+      }, { passive: true });
+
+      cardTouchArea.addEventListener('touchend', () => {
+        if (!isSwiping) return;
+        isSwiping = false;
+        postitCard.style.transition = '';
+
+        const total = getActiveNotesList().length;
+        const threshold = 46;
+        const rot = postitCard.style.getPropertyValue('--card-rot') || '0deg';
+
+        if (touchDeltaX < -threshold) {
+          if (currentIndex < total - 1) {
+            postitCard.style.transform = `rotate(${rot})`;
+            goNext();
+          } else if (!isReturnMode && currentIndex === NICHITA_NOTES.length - 1) {
+            postitCard.style.transform = `rotate(${rot})`;
+            openYourTurnPopup();
+          } else {
+            postitCard.style.transform = `rotate(${rot})`;
+          }
+        } else if (touchDeltaX > threshold && currentIndex > 0) {
+          postitCard.style.transform = `rotate(${rot})`;
+          goPrev();
+        } else {
+          postitCard.style.transform = `rotate(${rot})`;
+        }
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (isStudioOpen) {
+          if (e.key === 'Escape') closeStudioModal();
+          return;
+        }
+        if (isPopupOpen) {
+          if (e.key === 'Escape') closeYourTurnPopup();
+          return;
+        }
+        if (currentStage === 'lock') {
+          if (/^[0-9]$/.test(e.key)) handlePinDigit(e.key);
+          else if (e.key === 'Backspace') handlePinBackspace();
+          else if (e.key === 'Escape') handlePinClear();
+        } else if (currentStage === 'notes' && !isWallOpen) {
+          if (e.key === 'ArrowRight') goNext();
+          else if (e.key === 'ArrowLeft') goPrev();
+        } else if (currentStage === 'notes' && isWallOpen && e.key === 'Escape') {
+          closeWallModal();
+        } else if (currentStage === 'gift' && challengeRunning) {
+          if (/^[0-9]$/.test(e.key)) handleBirthdayDigit(e.key);
+          else if (e.key === 'Backspace') handleBirthdayBackspace();
+          else if (e.key === 'Escape') handleBirthdayClear();
+        }
+      });
+
+      window.addEventListener('hashchange', () => {
+        checkHashForReturnMode();
+      });
+
+      /* ============================================================
+         16. CANVAS : LUEURS PASTEL, CŒURS, ÉTINCELLES & CONFETTIS
+         ============================================================ */
+      const canvas = document.getElementById('ambient-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let ambientDots = [];
+      let celebrationParticles = [];
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initAmbientDots() {
+        ambientDots = [];
+        const count = Math.min(24, Math.max(12, Math.floor(width / 38)));
+        const palette = [
+          'rgba(255, 255, 255, 0.72)',
+          'rgba(186, 230, 253, 0.56)',
+          'rgba(254, 240, 199, 0.56)'
+        ];
+        for (let i = 0; i < count; i++) {
+          ambientDots.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 2 + Math.random() * 4.2,
+            vy: -0.14 - Math.random() * 0.22,
+            vx: (Math.random() - 0.5) * 0.14,
+            alpha: 0.28 + Math.random() * 0.45,
+            phase: Math.random() * Math.PI * 2,
+            color: palette[i % palette.length]
+          });
+        }
+      }
+
+      function triggerCelebrationShower(count = 44, includeConfetti = false) {
+        const colors = includeConfetti
+          ? ['#d97706', '#f59e0b', '#fbbf24', '#0284c7', '#38bdf8', '#f43f5e', '#a855f7']
+          : ['#38bdf8', '#60a5fa', '#f59e0b', '#fb7185', '#a78bfa'];
+
+        for (let i = 0; i < count; i++) {
+          let type = i % 3 === 0 ? 'sparkle' : 'heart';
+          if (includeConfetti && i % 2 === 0) {
+            type = 'confetti';
+          }
+          celebrationParticles.push({
+            x: Math.random() * width,
+            y: -15 - Math.random() * 230,
+            vx: (Math.random() - 0.5) * (includeConfetti ? 2.0 : 0.9),
+            vy: (includeConfetti ? 1.35 : 0.95) + Math.random() * 1.75,
+            size: 5 + Math.random() * 6.5,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * (includeConfetti ? 0.12 : 0.04),
+            type: type,
+            color: colors[i % colors.length],
+            alpha: 0.95
+          });
+        }
+      }
+
+      function drawMiniHeart(x, y, size, rot, color, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const s = size * 0.52;
+        ctx.moveTo(0, s * 0.62);
+        ctx.bezierCurveTo(-s * 1.32, -s * 0.4, -s * 0.92, -s * 1.5, 0, -s * 0.55);
+        ctx.bezierCurveTo(s * 0.92, -s * 1.5, s * 1.32, -s * 0.4, 0, s * 0.62);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawSparkle(x, y, size, rot, color, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const r = size * 0.58;
+        for (let i = 0; i < 4; i++) {
+          const angle = (i * Math.PI) / 2;
+          ctx.lineTo(Math.cos(angle) * r, Math.sin(angle) * r);
+          const mid = angle + Math.PI / 4;
+          ctx.lineTo(Math.cos(mid) * (r * 0.28), Math.sin(mid) * (r * 0.28));
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawConfetti(x, y, size, rot, color, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.fillRect(-size * 0.55, -size * 0.28, size * 1.1, size * 0.56);
+        ctx.restore();
+      }
+
+      function animateLoop() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < ambientDots.length; i++) {
+          const p = ambientDots[i];
+          p.x += p.vx + Math.sin(p.phase) * 0.12;
+          p.y += p.vy;
+          p.phase += 0.012;
+
+          if (p.y < -12) {
+            p.y = height + 12;
+            p.x = Math.random() * width;
+          }
+          if (p.x < -12) p.x = width + 12;
+          if (p.x > width + 12) p.x = -12;
+
+          ctx.save();
+          ctx.globalAlpha = p.alpha * (0.65 + 0.35 * Math.sin(p.phase * 1.4));
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        for (let i = celebrationParticles.length - 1; i >= 0; i--) {
+          const c = celebrationParticles[i];
+          c.x += c.vx + Math.sin(c.y * 0.024) * 0.38;
+          c.y += c.vy;
+          c.rot += c.vRot;
+
+          if (c.y > height * 0.76) {
+            c.alpha -= 0.013;
+          }
+
+          if (c.alpha <= 0 || c.y > height + 20) {
+            celebrationParticles.splice(i, 1);
+            continue;
+          }
+
+          if (c.type === 'heart') {
+            drawMiniHeart(c.x, c.y, c.size, c.rot, c.color, c.alpha);
+          } else if (c.type === 'confetti') {
+            drawConfetti(c.x, c.y, c.size, c.rot, c.color, c.alpha);
+          } else {
+            drawSparkle(c.x, c.y, c.size, c.rot, c.color, c.alpha);
+          }
+        }
+
+        window.requestAnimationFrame(animateLoop);
+      }
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        initAmbientDots();
+      });
+
+      window.onload = function () {
+        updateWallButtonUI(false);
+        updateStudioColorUI();
+        renderStudioList();
+
+        if (!checkHashForReturnMode()) {
+          configureEnvelopeForCurrentMode();
+        }
+
+        resizeCanvas();
+        initAmbientDots();
+        animateLoop();
+      };
+    })();
+  </script>
+
+<script data-goatcounter="https://aristos.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+
+</body>
+</html>
